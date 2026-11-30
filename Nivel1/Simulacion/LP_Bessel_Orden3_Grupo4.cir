@@ -13,10 +13,10 @@ Vcc vcc 0 12
 Vee vee 0 -12
 
 ; [CASO 1 - ACTIVO] Barrido AC (Magnitud y Fase) + Captura A (Transitorio 500 Hz, 1 Vp):
-Vin in 0 SINE(0 1 500) AC 1
+;Vin in 0 SINE(0 1 500) AC 1
 
 ; [CASO 2 - Captura B] Transitorio en banda de rechazo (4000 Hz, 1 Vp):
-;Vin in 0 SINE(0 1 4000) AC 1
+Vin in 0 SINE(0 1 4000) AC 1
 
 ; [CASO 3 - Captura C] Transitorio de amplitud maxima sin saturacion (500 Hz, 5 Vp):
 ;Vin in 0 SINE(0 5 500) AC 1
@@ -76,7 +76,7 @@ Rout n2 out 100
 ; ==============================================================================
 ; [CASO 1 - ACTIVO] Analisis AC (10 Hz a 100 kHz, 200 puntos/decada):
 ; Graficar V(vout) y V(vout_ideal) -> File -> Export data as text -> ltspice_ac.txt
-.ac dec 200 10 100k
+;.ac dec 200 10 100k
 
 ; [CASO 1B - Captura A] Transitorio banda de paso (activar con Vin SINE 500 Hz, 1 Vp):
 ; Graficar V(in) y V(vout)
@@ -84,7 +84,7 @@ Rout n2 out 100
 
 ; [CASO 2 - Captura B] Transitorio banda de rechazo (activar con Vin SINE 4000 Hz, 1 Vp):
 ; Graficar V(in) y V(vout)
-;.tran 0 3m 0 2u
+.tran 0 3m 0 2u
 
 ; [CASO 3 - Captura C] Transitorio sin saturacion (activar con Vin SINE 500 Hz, 5 Vp):
 ; Graficar V(vout) y V(vo1)
