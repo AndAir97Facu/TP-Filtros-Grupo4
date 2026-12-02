@@ -1,0 +1,23 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Magnitud, fase desenrollada y retardo de grupo de los cuatro diseños. Izquierda: pasabajos. Derecha: pasabanda. Línea continua: Butterworth. Línea de trazos: Bessel.}}{9}{figure.caption.12}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Respuesta al escalón de 1~V. Izquierda: pasabajos. Derecha: pasabanda.}}{11}{figure.caption.17}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Esquema circuital del filtro pasabajos Bessel de orden~3, descompuesto en dos etapas.}}{13}{figure.caption.19}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Funciones de transferencia Etapa 1 obtenidas con SymPy.}}{14}{figure.caption.20}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Funciones de transferencia Etapa 2 obtenidas con SymPy.}}{15}{figure.caption.21}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Verificación simbólica de la función de transferencia total en cascada.}}{15}{figure.caption.22}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Respuesta en frecuencia (magnitud y fase) simulada en LTspice entre $10\,\text {Hz}$ y $100\,\text {kHz}$: contraste entre el circuito con AO ideal (\texttt {V(vout\_ideal)}, azul) y el macromodelo conductual del TL072 (\texttt {V(vout)}, verde).}}{22}{figure.caption.29}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Simulación transitoria en banda de paso ($f = 500\,\text {Hz}$, $V_{\text {in}} = 1\,\text {V}_p$): señal de entrada \texttt {V(in)} (azul) y salida filtrada \texttt {V(vout)} (verde) mostrando atenuación de $-0{,}73\,\text {dB}$ y retardo temporal de $0{,}28\,\text {ms}$.}}{22}{figure.caption.30}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Simulación transitoria en banda de rechazo ($f_s = 4000\,\text {Hz}$, $V_{\text {in}} = 1\,\text {V}_p$): atenuación en régimen permanente a $V_{\text {out},p} \approx 40\,\text {mV}$ ($\approx -28\,\text {dB}$).}}{23}{figure.caption.31}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Prueba de excursión máxima sin saturación ($f = 500\,\text {Hz}$, $V_{\text {in}} = 5\,\text {V}_p$): salida intermedia de la etapa Sallen--Key \texttt {V(vo1)} (azul, $4{,}90\,\text {V}_p$) y salida total \texttt {V(vout)} (verde, $4{,}59\,\text {V}_p$).}}{24}{figure.caption.32}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Respuesta temporal al escalón de $1\,\text {V}$ en $t = 1\,\text {ms}$: transición monótona sin sobrepico significativo ni oscilaciones.}}{24}{figure.caption.33}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Implementación física del filtro pasabajos Bessel de orden 3 sobre protoboard.}}{27}{figure.caption.37}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Capturas del osciloscopio digital verificando amplitud y desfasaje temporal.}}{28}{figure.caption.38}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Contraste global de magnitud y fase desenrollada: diseño teórico en Python, simulación en LTspice y puntos experimentales medidos en laboratorio.}}{29}{figure.caption.40}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Respuesta en frecuencia de las 100 corridas de Monte Carlo ($R$: $\pm 5\,\%$, $C$: $\pm 10\,\%$). Línea continua: magnitud. Línea punteada: fase.}}{31}{figure.caption.44}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Distribución de los parámetros del filtro en las 100 corridas. En línea de trazos roja, el valor nominal; en negro, la media de la muestra; en verde, el límite $A_s = 24$~dB.}}{31}{figure.caption.45}%
+\contentsline {figure}{\numberline {17}{\ignorespaces Respuesta en frecuencia de las 100 corridas de Monte Carlo con $R$: $\pm 1\,\%$ y $C$: $\pm 5\,\%$. Comparar con la Figura~\ref {fig:mc_bode}.}}{34}{figure.caption.51}%
+\contentsline {figure}{\numberline {18}{\ignorespaces Distribución de los parámetros del filtro para ambos juegos de tolerancias (100 corridas cada uno).}}{35}{figure.caption.52}%
+\contentsline {figure}{\numberline {19}{\ignorespaces Retardo de grupo del filtro, del ecualizador y de la cascada. La zona sombreada es la banda útil (0--1~kHz).}}{37}{figure.caption.56}%
+\contentsline {figure}{\numberline {20}{\ignorespaces Ecualizador de retardo de un AO (Daryanani, sec.~9.3) conectado a la salida $V_o$ del filtro.}}{38}{figure.caption.57}%
+\contentsline {figure}{\numberline {21}{\ignorespaces Montaje físico en protoboard del ecualizador de retardo pasatodo de segundo orden con circuito integrado \texttt {TL072CP}.}}{40}{figure.caption.64}%
+\contentsline {figure}{\numberline {22}{\ignorespaces Capturas del osciloscopio digital verificando la ganancia y el retardo introducidos por el ecualizador pasatodo en $f = 999{,}92\,\text {Hz}$.}}{41}{figure.caption.65}%

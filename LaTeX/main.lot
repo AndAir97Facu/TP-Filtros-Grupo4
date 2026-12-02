@@ -1,0 +1,21 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {table}{\numberline {1}{\ignorespaces Plantilla de especificaciones de los tipos asignados.}}{5}{table.caption.4}%
+\contentsline {table}{\numberline {2}{\ignorespaces Orden, ceros, polos, ganancia y estabilidad de los cuatro diseños.}}{8}{table.caption.9}%
+\contentsline {table}{\numberline {3}{\ignorespaces Frecuencia característica y factor de calidad de cada sección.}}{8}{table.caption.11}%
+\contentsline {table}{\numberline {4}{\ignorespaces Tabla comparativa de los cuatro diseños. La variación del retardo se calcula como $(\tau _{\mathop {\mathgroup \symoperators m\acute {a}x}}-\tau _{\mathop {\mathgroup \symoperators m\acute {\dotlessi }n}})/\bar \tau $ dentro de la banda de paso.}}{10}{table.caption.15}%
+\contentsline {table}{\numberline {5}{\ignorespaces Comportamiento de fase y dificultad de implementación.}}{11}{table.caption.16}%
+\contentsline {table}{\numberline {6}{\ignorespaces Indicadores de la respuesta al escalón de los pasabajos.}}{11}{table.caption.18}%
+\contentsline {table}{\numberline {7}{\ignorespaces Lista de materiales (BOM) y comparación entre valores ideales y comerciales (Serie E12).}}{17}{table.caption.24}%
+\contentsline {table}{\numberline {8}{\ignorespaces Sensibilidades simbólicas, evaluación comercial (serie E12) y validación por perturbaciones finitas ($\pm 1\text {\%}$).}}{20}{table.caption.27}%
+\contentsline {table}{\numberline {9}{\ignorespaces Propagación de tolerancias del 5\,\% y contraste entre predicción lineal y variación real medida.}}{20}{table.caption.28}%
+\contentsline {table}{\numberline {10}{\ignorespaces Resumen comparativo entre predicción analítica (E12) y simulación en LTspice (\texttt {TL072\_COMERCIAL}).}}{25}{table.caption.34}%
+\contentsline {table}{\numberline {11}{\ignorespaces Valores nominales (serie E12) y valores reales medidos en laboratorio previo al montaje.}}{25}{table.caption.35}%
+\contentsline {table}{\numberline {12}{\ignorespaces Mediciones experimentales en laboratorio sobre el prototipo armado ($V_{CC} = \pm 12\,\text {V}$).}}{26}{table.caption.36}%
+\contentsline {table}{\numberline {13}{\ignorespaces Comparación consolidada entre diseño teórico (Python), simulación (LTspice) y mediciones experimentales.}}{27}{table.caption.39}%
+\contentsline {table}{\numberline {14}{\ignorespaces Estadística de los parámetros del filtro (100 corridas, $R$: $\pm 5\,\%$, $C$: $\pm 10\,\%$).}}{32}{table.caption.46}%
+\contentsline {table}{\numberline {15}{\ignorespaces Sensibilidades normalizadas evaluadas en los valores nominales.}}{32}{table.caption.48}%
+\contentsline {table}{\numberline {16}{\ignorespaces Dispersión relativa: Monte Carlo frente a la predicción lineal de la ecuación~(\ref {eq:prop_lineal}).}}{33}{table.caption.49}%
+\contentsline {table}{\numberline {17}{\ignorespaces Dispersión relativa ($\sigma /\bar y$) para ambos juegos de tolerancias: Monte Carlo frente a predicción lineal.}}{35}{table.caption.53}%
+\contentsline {table}{\numberline {18}{\ignorespaces Resultado de la optimización para distintos límites de $Q$.}}{36}{table.caption.55}%
+\contentsline {table}{\numberline {19}{\ignorespaces Ecualizador con valores ideales y comerciales ($C_4 = C_5 = 10$~nF).}}{39}{table.caption.63}%
+\contentsline {table}{\numberline {20}{\ignorespaces Contraste entre modelo teórico/simulado (E12 + E24) y medición experimental en $f \approx 1\,\text {kHz}$.}}{41}{table.caption.66}%

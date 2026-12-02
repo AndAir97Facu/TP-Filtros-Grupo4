@@ -47,12 +47,12 @@ R1 in va 6.8k
 R2 va vp1 6.8k
 C1 va vo1 22n
 C2 vp1 0 12n
-XU1 vp1 vo1 vcc vee vo1 TL072_COMERCIAL
+XU1 vp1 vo1 vcc vee vo1 TL072_CONDUCTUAL
 
 ; Etapa 2: RC + Seguidor 1er orden (K2 = 1)
 R3 vo1 vp2 12k
 C3 vp2 0 10n
-XU2 vp2 vout vcc vee vout TL072_COMERCIAL
+XU2 vp2 vout vcc vee vout TL072_CONDUCTUAL
 
 ; ==============================================================================
 ; SUBCIRCUITOS DE AMPLIFICADORES OPERACIONALES
@@ -62,14 +62,14 @@ E1 out 0 in+ in- 1e6
 .ends OPAMP_IDEAL
 
 ; Macromodelo conductual TL072 (GBW = 3 MHz, SR = 13 V/us, Aol = 106 dB, excursion +-10.5 V)
-.subckt TL072_COMERCIAL in+ in- vcc vee out
+.subckt TL072_CONDUCTUAL in+ in- vcc vee out
 Rin in+ in- 1e12
 B_gm 0 n1 I=limit(1e-3*V(in+,in-), -0.69e-3, 0.69e-3)
 Rp n1 0 2e8
 Cp n1 0 53.05p
 B_rail n2 0 V=limit(V(n1), V(vee)+1.5, V(vcc)-1.5)
 Rout n2 out 100
-.ends TL072_COMERCIAL
+.ends TL072_CONDUCTUAL
 
 ; ==============================================================================
 ; COMANDOS DE SIMULACION (dejar activo SOLO UNO quitando el ';')

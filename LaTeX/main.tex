@@ -1,0 +1,65 @@
+\documentclass[a4paper,12pt]{article}
+
+% ===== Preámbulo limpio =====
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-tabla]{babel}
+\makeatletter
+\def\es@sppercent{} % <-- Evita el error de % en captions e índices sin crear bucle
+\makeatother
+
+\usepackage[table,xcdraw]{xcolor} % <-- Primero, antes de tikz/circuitikz
+\definecolor{headerbg}{RGB}{220,220,220}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{multirow}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{tikz}
+\usepackage{circuitikz}
+\usepackage{listings}
+\usepackage{csquotes}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref} % <-- Siempre al final del preámbulo
+
+% Carpeta de figuras
+\graphicspath{{Figuras_tp2/}{imagenes trabajo/}{imagenes caratula/}}
+
+% Autoref en español corto
+\renewcommand{\figureautorefname}{Fig.}
+\renewcommand{\tableautorefname}{Tab.}
+\renewcommand{\equationautorefname}{Ec.}
+
+\lstset{
+	basicstyle=\ttfamily\small,
+	breaklines=true,
+	frame=single,
+	showstringspaces=false,
+	literate=
+	{á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+	{Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+	{ñ}{{\~n}}1 {Ñ}{{\~N}}1
+	{°}{{$^\circ$}}1
+	{Ω}{{$\Omega$}}1 {ω}{{$\omega$}}1 {Φ}{{$\Phi$}}1
+}
+
+\begin{document}
+	
+	\input{titulo}
+	\clearpage
+	
+	\tableofcontents
+	\clearpage
+	\listoffigures
+	\clearpage
+	\listoftables
+	\clearpage
+	
+	\input{seccion1}
+	
+\end{document}

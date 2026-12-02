@@ -1,0 +1,67 @@
+\begin{titlepage}
+	\thispagestyle{empty}
+	
+	% ===== Fondo / marca de agua =====
+	\begin{tikzpicture}[remember picture,overlay]
+		\node[opacity=0.2,anchor=center] at (current page.center)
+		{\includegraphics[width=1\paperwidth]{imagenes caratula/decoracion_b.png}};
+	\end{tikzpicture}
+	% ===== Logos =====
+	\includegraphics[width=15cm]{imagenes caratula/unc_logo2.png}
+	
+	\begin{center}
+		
+		% ===== Encabezado =====
+		\vspace{0.5cm}
+		
+		{\fontsize{24}{29}\selectfont
+			\textbf{Universidad Nacional de Córdoba}\\[0.5cm]
+		}
+		
+		{\fontsize{19}{24}\selectfont
+			Facultad de Ciencias Exactas, Físicas y Naturales\\[0.5cm]
+		}
+		
+		{\fontsize{19}{24}\selectfont
+			Síntesis de Redes Activas\\[0.7cm]
+		}
+		
+		{\fontsize{21}{26}\selectfont
+			\textbf{Trabajo Práctico Integrador de Laboratorio: Diseño, simulación e implementación de filtros
+				analógicos activos
+			}\\[1cm]
+		}
+		
+		% ===== Tabla de alumnos =====
+		{\fontsize{15}{19}\selectfont
+			\begin{tabular}{@{}p{10cm}l@{}}
+				\multicolumn{1}{c}{\textbf{Nombre}} &
+				\multicolumn{1}{c}{\textbf{DNI}} \\
+				\\[-0.4cm]
+				Airaudo, Victor Andres & 39.660.485\\
+				Pérez Castro, Juan Ignacio & 43.496.981\\
+				Sossa Hernández, Kevin Francisco & 39.230.264\\
+			\end{tabular}
+		}
+		
+		\vspace{2.2cm}
+		
+		% ===== Tabla de docentes =====
+		{\fontsize{15}{19}\selectfont
+			\begin{tabular}{@{}ll@{}}
+				\multicolumn{1}{c}{\textbf{Docentes}} \\
+				\\[-0.4cm]
+				Dr. Ing.\ Pablo A. Ferreyra\\
+				
+			\end{tabular}
+		}
+		
+		\vspace*{\fill}
+		
+		{\fontsize{15}{19}\selectfont
+			Córdoba, República Argentina\\
+			2026
+		}
+		
+	\end{center}
+\end{titlepage}

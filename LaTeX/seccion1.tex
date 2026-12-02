@@ -1,0 +1,1190 @@
+\begin{center}\textbf{Resumen}\end{center}
+\begin{quote}
+	En este trabajo se diseñaron y compararon cuatro filtros analógicos activos para las plantillas pasabajos (LP) y pasabanda (BP) bajo las aproximaciones de Butterworth y Bessel. A partir del análisis en frecuencia y respuesta temporal realizado en Python, se seleccionó e implementó físicamente un filtro pasabajos Bessel de orden~3 ($f_{-3\,\mathrm{dB}} = 1\,\text{kHz}$), sintetizado mediante una celda activa Sallen--Key de ganancia unitaria en cascada con una etapa RC de primer orden utilizando un integrado TL072. El prototipo fue validado mediante análisis simbólico de sensibilidades en SymPy, simulaciones AC, transitorias y de Monte Carlo en LTspice, mediciones experimentales en laboratorio y el agregado de un ecualizador de retardo de grupo pasatodo de segundo orden.
+	
+	Enlace al repositorio con notebooks ejecutables y archivos de LTspice: \url{https://github.com/AndAir97Facu/TP-Filtros-Grupo4}.
+\end{quote}
+
+% ==================================================================
+\section{Especificaciones y aproximaciones}
+% ==================================================================
+
+Al Grupo~4 se le asignaron los tipos de filtro \textbf{pasabajos (LP)} y \textbf{pasabanda (BP)}, a evaluar con las aproximaciones de \textbf{Butterworth} y \textbf{Bessel}. Esto da lugar a cuatro diseños matemáticos; de ellos, uno solo se sintetiza, simula e implementa físicamente. La propuesta inicial de la cátedra para la implementación es un pasabajos Bessel de orden~3.
+
+Las dos aproximaciones responden a objetivos distintos:
+\begin{itemize}
+	\item \textbf{Butterworth (prioridad en la magnitud).} Su módulo es máximamente plano en el origen: la banda de paso no presenta rizado y la atenuación crece en forma monótona. Para un orden dado, ofrece una transición más abrupta que Bessel, pero sus polos más cercanos al eje $j\omega$ (mayor factor de calidad $Q$) producen un pico de retardo de grupo cerca del corte y sobrepico en la respuesta temporal.
+	\item \textbf{Bessel (prioridad en la fase).} Aproxima un retardo puro $e^{-sT}$: su retardo de grupo es máximamente plano en el origen, de modo que la fase resulta prácticamente lineal en la banda de paso y la forma de onda de las señales no se distorsiona. El costo es una transición mucho más gradual. Al aumentar el orden, su respuesta tiende a una campana de Gauss, por lo que no puede satisfacer plantillas de magnitud exigentes.
+\end{itemize}
+
+\subsection{Especificaciones de diseño}
+
+Las especificaciones establecidas por la cátedra se resumen en la Tabla~\ref{tab:specs}, con atenuación máxima en la banda de paso $A_p = 1$~dB y atenuación mínima en la banda de rechazo $A_s = 24$~dB.
+
+\begin{table}[H]
+	\centering
+	\caption{Plantilla de especificaciones de los tipos asignados.}
+	\label{tab:specs}
+	\begin{tabular}{lccc}
+		\toprule
+		Tipo & Banda de paso & Banda de rechazo & $A_p$ / $A_s$ \\
+		\midrule
+		Pasabajos (LP)  & $f \le 1000$ Hz & $f \ge 4000$ Hz & 1 dB / 24 dB \\
+		Pasabanda (BP)  & $1200 \le f \le 2400$ Hz & $f \le 500$ Hz o $f \ge 5500$ Hz & 1 dB / 24 dB \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Donde:
+\begin{itemize}
+	\item $f_p$: borde de la banda de paso (para LP, $f_p = 1$~kHz; para BP, $f_{p1} = 1200$~Hz y $f_{p2} = 2400$~Hz).
+	\item $f_s$: borde de la banda de rechazo (para LP, $f_s = 4$~kHz; para BP, $f_{s1} = 500$~Hz y $f_{s2} = 5500$~Hz).
+	\item $A_p$: atenuación máxima admitida dentro de la banda de paso.
+	\item $A_s$: atenuación mínima exigida dentro de la banda de rechazo.
+\end{itemize}
+
+\subsection{Metodología de cómputo en Python}
+
+Los cuatro diseños se calcularon en Google Colab con el módulo \texttt{scipy.signal} (ver Notebook~01 en el repositorio), siguiendo estos pasos:
+
+\begin{enumerate}
+	\item \textbf{Conversión a frecuencia angular.} Las funciones analógicas de SciPy trabajan en rad/s, por lo que todos los bordes de la plantilla se convirtieron mediante $\omega = 2\pi f$.
+	
+	\item \textbf{Aproximación Butterworth.} Se calculó el orden mínimo $N$ y la frecuencia de diseño $\omega_n$ con \texttt{signal.buttord}, a partir de $A_p$, $A_s$ y los bordes de la plantilla, y se obtuvo la función de transferencia con \texttt{signal.butter}. El orden mínimo responde a
+	\begin{equation}
+		N \ge \frac{\log\left[\dfrac{10^{0{,}1A_s}-1}{10^{0{,}1A_p}-1}\right]}{2\log\left(\omega_s/\omega_p\right)} = \frac{\log(966{,}5)}{2\log 4} = 2{,}48 \;\Rightarrow\; N = 3 .
+	\end{equation}
+	
+	\item \textbf{Aproximación Bessel.} No existe una función de orden mínimo para Bessel, ya que esta aproximación no se diseña a partir de una plantilla de magnitud. De acuerdo con la excepción Bessel de la consigna, se fijó el orden $N=3$ y se utilizó \texttt{signal.bessel} con el criterio de normalización detallado en la Sección~\ref{sec:criterio_bessel}.
+	
+	\item \textbf{Transformación a pasabanda.} En los casos BP, SciPy diseña el prototipo pasabajos y aplica internamente la transformación $s \to (s^2+\omega_0^2)/(B s)$, con $\omega_0 = \sqrt{\omega_{p1}\omega_{p2}}$ y $B = \omega_{p2}-\omega_{p1}$. Esta transformación duplica el orden: un prototipo de orden~3 da una función de transferencia de orden total~6.
+	
+	\item \textbf{Evaluación en frecuencia.} Se obtuvo la respuesta compleja $H(j\omega)$ con \texttt{signal.\allowbreak freqs\_zpk}, de la cual se extrajeron:
+	\begin{itemize}
+		\item la magnitud, $|H|_{\mathrm{dB}} = 20\log_{10}|H(j\omega)|$;
+		\item la fase desenrollada, $\phi(\omega) = \mathrm{unwrap}\left(\angle H(j\omega)\right)$, que elimina los saltos de $2\pi$;
+		\item el retardo de grupo, calculado numéricamente con \texttt{np.gradient} derivando respecto de la frecuencia angular en rad/s:
+		\begin{equation}
+			\tau_g(\omega) = -\frac{d\phi}{d\omega} .
+		\end{equation}
+	\end{itemize}
+	
+	\item \textbf{Verificación de la plantilla.} Se evaluó la atenuación exacta en cada borde de paso y de rechazo.
+	
+	\item \textbf{Respuesta temporal.} Se calculó la respuesta al escalón unitario con \texttt{signal.step}.
+\end{enumerate}
+
+\subsection{Criterio de normalización de la aproximación Bessel}
+\label{sec:criterio_bessel}
+
+Como Bessel no tiene un borde de paso natural, la frecuencia que se le asigna depende de una normalización que debe declararse explícitamente. SciPy ofrece tres:
+\begin{itemize}
+	\item \texttt{norm='phase'}: comportamiento asintótico igual al de Butterworth (opción por defecto);
+	\item \texttt{norm='delay'}: retardo de grupo en continua igual a $1/\omega_n$;
+	\item \texttt{norm='mag'}: atenuación de 3~dB en $\omega_n$.
+\end{itemize}
+
+Se adoptó \textbf{\texttt{norm='mag'}, con la frecuencia de $-3$~dB ubicada en el borde de la banda de paso}: $f_{-3\,\mathrm{dB}} = 1$~kHz para LP, y 1200~Hz y 2400~Hz para BP. Es el criterio sugerido por la consigna y tiene una interpretación directa: el filtro ``corta'' exactamente donde termina la banda útil. Como consecuencia, la atenuación en el borde de paso es de 3,01~dB y no se satisface $A_p = 1$~dB. Este incumplimiento está contemplado por la \textbf{excepción Bessel} de la consigna, según la cual Bessel se evalúa principalmente por su fase, su retardo de grupo y su respuesta al escalón.
+
+\subsection{Resultados: funciones de transferencia}
+
+En la Tabla~\ref{tab:Hs} se resumen el orden, los ceros, los polos, la ganancia y la estabilidad de los cuatro diseños. Las funciones de transferencia resultantes son:
+
+\paragraph{LP Butterworth.}
+\begin{equation}
+	H(s) = \frac{4{,}8747\times10^{11}}{s^{3} + 1{,}5740\times10^{4}\,s^{2} + 1{,}2388\times10^{8}\,s + 4{,}8747\times10^{11}}
+\end{equation}
+
+\paragraph{LP Bessel.}
+\begin{equation}
+	H(s) = \frac{6{,}8754\times10^{11}}{s^{3} + 2{,}1473\times10^{4}\,s^{2} + 1{,}9212\times10^{8}\,s + 6{,}8754\times10^{11}}
+\end{equation}
+
+\paragraph{BP Butterworth.}
+\begin{equation}
+	H(s) = \frac{8{,}4236\times10^{11}\,s^{3}}{\begin{aligned}&s^{6} + 1{,}8888\times10^{4}s^{5} + 5{,}1948\times10^{8}s^{4} + 5{,}1375\times10^{12}s^{3}\\ &+ 5{,}9064\times10^{16}s^{2} + 2{,}4417\times10^{20}s + 1{,}4698\times10^{24}\end{aligned}}
+\end{equation}
+
+\paragraph{BP Bessel.}
+\begin{equation}
+	H(s) = \frac{1{,}1881\times10^{12}\,s^{3}}{\begin{aligned}&s^{6} + 2{,}5767\times10^{4}s^{5} + 6{,}1774\times10^{8}s^{4} + 7{,}0474\times10^{12}s^{3}\\ &+ 7{,}0236\times10^{16}s^{2} + 3{,}3310\times10^{20}s + 1{,}4698\times10^{24}\end{aligned}}
+\end{equation}
+
+\begin{table}[H]
+	\centering
+	\caption{Orden, ceros, polos, ganancia y estabilidad de los cuatro diseños.}
+	\label{tab:Hs}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{lcccc c}
+		\toprule
+		Caso & \makecell{Orden\\total} & Ceros & Polos [rad/s] & Ganancia $k$ & Estabilidad \\
+		\midrule
+		LP Butterworth & 3 & ninguno &
+		\makecell{$-7870{,}17$\\ $-3935{,}08 \pm j\,6815{,}77$} & $4{,}87\times10^{11}$ & Estable \\
+		\midrule
+		LP Bessel & 3 & ninguno &
+		\makecell{$-8310{,}62$\\ $-6581{,}07 \pm j\,6278{,}56$} & $6{,}88\times10^{11}$ & Estable \\
+		\midrule
+		BP Butterworth & 6 & $0,\ 0,\ 0$ &
+		\makecell{$-1499{,}47 \pm j\,7117{,}20$\\ $-4722{,}10 \pm j\,9560{,}31$\\ $-3222{,}63 \pm j\,15296{,}12$} & $8{,}42\times10^{11}$ & Estable \\
+		\midrule
+		BP Bessel & 6 & $0,\ 0,\ 0$ &
+		\makecell{$-2556{,}89 \pm j\,6920{,}91$\\ $-4986{,}37 \pm j\,9425{,}18$\\ $-5340{,}39 \pm j\,14455{,}19$} & $1{,}19\times10^{12}$ & Estable \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Los cuatro diseños son \textbf{estables}, ya que todos sus polos tienen parte real negativa. Los pasabajos no tienen ceros finitos y su ganancia en continua es unitaria ($H(0) = 1$), porque el numerador coincide con el término independiente del denominador. Los pasabanda poseen tres ceros en el origen, que anulan la ganancia en continua, y seis polos, como resultado de la transformación LP$\to$BP aplicada a un prototipo de orden~3.
+
+\subsubsection*{Descomposición en secciones}
+
+Para la posterior síntesis en cascada, cada función se descompone en secciones de primer y segundo orden. Cada polo real $p$ da una sección de 1.\textsuperscript{er} orden con $\omega_0 = |p|$, y cada par complejo conjugado $p = \sigma \pm j\omega_d$ da una sección de 2.\textsuperscript{o} orden con
+\begin{equation}
+	\omega_0 = |p| = \sqrt{\sigma^2+\omega_d^2}, \qquad Q = \frac{\omega_0}{2|\sigma|} .
+\end{equation}
+
+\begin{table}[H]
+	\centering
+	\caption{Frecuencia característica y factor de calidad de cada sección.}
+	\label{tab:secciones}
+	\begin{tabular}{llccc}
+		\toprule
+		Caso & Sección & $\omega_0$ [rad/s] & $f_0$ [Hz] & $Q$ \\
+		\midrule
+		\multirow{2}{*}{LP Butterworth} & 1.\textsuperscript{er} orden & 7870,17 & 1252,6 & -- \\
+		& 2.\textsuperscript{o} orden  & 7870,17 & 1252,6 & 1,000 \\
+		\midrule
+		\multirow{2}{*}{LP Bessel}      & 1.\textsuperscript{er} orden & 8310,62 & 1322,7 & -- \\
+		& 2.\textsuperscript{o} orden  & 9095,65 & 1447,6 & 0,691 \\
+		\midrule
+		\multirow{3}{*}{BP Butterworth} & 2.\textsuperscript{o} orden & 7273,44  & 1157,6 & 2,425 \\
+		& 2.\textsuperscript{o} orden & 10662,92 & 1697,1 & 1,129 \\
+		& 2.\textsuperscript{o} orden & 15631,91 & 2487,9 & 2,425 \\
+		\midrule
+		\multirow{3}{*}{BP Bessel}      & 2.\textsuperscript{o} orden & 7378,12  & 1174,3 & 1,443 \\
+		& 2.\textsuperscript{o} orden & 10662,92 & 1697,1 & 1,069 \\
+		& 2.\textsuperscript{o} orden & 15410,13 & 2452,6 & 1,443 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+En ambos pasabanda, la sección central se ubica exactamente en $f_0 = \sqrt{1200\cdot2400} = 1697{,}1$~Hz, el centro geométrico de la banda de paso. El pasabanda Butterworth requiere $Q = 2{,}43$ en dos de sus secciones, mientras que el máximo $Q$ de Bessel es 1,44. En el pasabajos Bessel, la sección de segundo orden tiene $Q = 0{,}691$, el más bajo de todos los diseños.
+
+\subsection{Resultados gráficos y tabla comparativa}
+
+En la Figura~\ref{fig:comparacion} se superponen, para cada tipo de filtro, la magnitud, la fase desenrollada y el retardo de grupo de ambas aproximaciones. Las líneas verticales punteadas marcan los bordes de la plantilla y las horizontales, los niveles de $-1$~dB y $-24$~dB.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{imagenes trabajo/comparacion_LP_BP.pdf}
+	\caption{Magnitud, fase desenrollada y retardo de grupo de los cuatro diseños. Izquierda: pasabajos. Derecha: pasabanda. Línea continua: Butterworth. Línea de trazos: Bessel.}
+	\label{fig:comparacion}
+\end{figure}
+
+\paragraph{Pasabajos.}
+\begin{enumerate}
+	\item \textbf{Magnitud.} Butterworth atenúa exactamente 1~dB en $f_p = 1$~kHz y 30,26~dB en $f_s = 4$~kHz, por lo que cumple la plantilla con unos 6~dB de margen en la banda de rechazo. Bessel, normalizado con $-3$~dB en 1~kHz, atenúa 3,01~dB en el borde de paso y 27,85~dB en 4~kHz: cumple $A_s$ pero no $A_p$. En la zona de transición, la curva de Bessel comienza a caer antes y lo hace en forma más gradual. Lejos del corte, ambas tienden a la misma pendiente asintótica de $-60$~dB/década, propia de un filtro de orden~3.
+	\item \textbf{Fase.} Ambas fases tienden a $-270^\circ$ ($3 \times -90^\circ$). En 1~kHz, Butterworth presenta $-104{,}2^\circ$ y Bessel $-99{,}5^\circ$. La fase de Butterworth muestra un cambio de pendiente más marcado alrededor del corte.
+	\item \textbf{Retardo de grupo.} Butterworth parte de 254~µs y presenta un pico de 348~µs en torno a 1~kHz: las componentes cercanas al corte sufren un retardo mayor que las de baja frecuencia. El retardo de Bessel es plano en 279~µs hasta unos 500~Hz y desciende suavemente hasta 260~µs en el borde de paso, sin sobreelevación. En toda la banda de paso, su variación es de 6,6~\%, frente a 32,5~\% en Butterworth.
+\end{enumerate}
+
+\paragraph{Pasabanda.}
+\begin{enumerate}
+	\item \textbf{Magnitud.} Butterworth atenúa exactamente 1~dB en 1200 y 2400~Hz, y 32,64~dB y 31,20~dB en 500 y 5500~Hz: cumple la plantilla. Bessel atenúa 3,01~dB en los bordes de paso y 30,13~dB y 28,74~dB en los de rechazo: cumple $A_s$ pero no $A_p$, igual que en el pasabajos. La atenuación en rechazo es distinta de cada lado porque la plantilla no es geométricamente simétrica ($500\cdot5500 \neq 1200\cdot2400$).
+	\item \textbf{Fase.} Con tres ceros en el origen y seis polos, la fase recorre en total $540^\circ$: de $+270^\circ$ en baja frecuencia a $-270^\circ$ en alta frecuencia. En el gráfico aparece desplazada en $-360^\circ$ (de $-90^\circ$ a $-630^\circ$) por efecto del desenrollado, lo que no altera el retardo de grupo. En ambas aproximaciones, la mayor variación de fase se concentra dentro de la banda de paso.
+	\item \textbf{Retardo de grupo.} Ambas aproximaciones presentan picos de retardo marcados cerca del borde inferior de la banda: 906~µs en Butterworth y 659~µs en Bessel, ambos en torno a 1145~Hz. La variación dentro de la banda de paso es de 98,7~\% para Butterworth y de 70,9~\% para Bessel. Es decir, \textbf{el pasabanda Bessel no conserva el retardo plano}: la transformación de frecuencia LP$\to$BP preserva la forma de la magnitud, pero no la linealidad de la fase del prototipo.
+\end{enumerate}
+
+\begin{table}[H]
+	\centering
+	\caption{Tabla comparativa de los cuatro diseños. La variación del retardo se calcula como $(\tau_{\max}-\tau_{\min})/\bar\tau$ dentro de la banda de paso.}
+	\label{tab:comparativa}
+	\renewcommand{\arraystretch}{1.25}
+	\small
+	\begin{tabular}{l *{6}{>{\centering\arraybackslash}p{1.65cm}}}
+		\toprule
+		Filtro & Orden total & Aten. borde paso [dB] & Aten. borde rechazo [dB] & Cumple $A_p$ / $A_s$ & $\bar\tau_g$ banda paso [µs] & Variación $\tau_g$ [\%] \\
+		\midrule
+		LP Butterworth & 3 & 1,00 & 30,26 & Sí / Sí & 289,7 & 32,5 \\
+		LP Bessel      & 3 & 3,01 & 27,85 & No / Sí & 276,3 & 6,6 \\
+		BP Butterworth & 6 & 1,00 / 1,00 & 32,64 / 31,20 & Sí / Sí & 482,4 & 98,7 \\
+		BP Bessel      & 6 & 3,01 / 3,01 & 30,13 / 28,74 & No / Sí & 460,6 & 70,9 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Comportamiento de fase y dificultad de implementación.}
+	\label{tab:dificultad}
+	\renewcommand{\arraystretch}{1.25}
+	\small
+	\begin{tabular}{l>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.8cm}}
+		\toprule
+		Filtro & Fase / retardo & Implementación en cascada \\
+		\midrule
+		LP Butterworth & No lineal; pico de retardo en el corte & Baja: 1 biquad ($Q=1$) + 1 sección de 1.\textsuperscript{er} orden \\
+		LP Bessel      & Casi lineal; retardo plano en la banda & Baja: 1 biquad ($Q=0{,}69$) + 1 sección de 1.\textsuperscript{er} orden \\
+		BP Butterworth & No lineal; picos de retardo en los bordes & Alta: 3 biquads ($Q$ hasta 2,43) \\
+		BP Bessel      & Pierde la linealidad por la transformación BP & Alta: 3 biquads ($Q$ hasta 1,44) \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Respuesta al escalón}
+
+Como la consigna evalúa la aproximación Bessel principalmente por su comportamiento temporal, se calculó la respuesta al escalón unitario de los cuatro diseños (Figura~\ref{fig:escalon}). Los indicadores de los pasabajos se resumen en la Tabla~\ref{tab:escalon}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=1\textwidth]{imagenes trabajo/escalon_LP_BP.pdf}
+	\caption{Respuesta al escalón de 1~V. Izquierda: pasabajos. Derecha: pasabanda.}
+	\label{fig:escalon}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{Indicadores de la respuesta al escalón de los pasabajos.}
+	\label{tab:escalon}
+	\begin{tabular}{lcc}
+		\toprule
+		Filtro & Sobrepico [\%] & Tiempo de subida 10--90~\% [µs] \\
+		\midrule
+		LP Butterworth & 8,15 & 291,1 \\
+		LP Bessel      & 0,75 & 347,1 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El pasabajos Butterworth presenta un sobrepico de 8,15~\% seguido de una oscilación amortiguada (\emph{ringing}). Es la manifestación temporal del pico de retardo de grupo: las componentes cercanas al corte llegan con un retardo distinto al resto. El pasabajos Bessel prácticamente no tiene sobrepico (0,75~\%, unas once veces menor) y se establece sin oscilaciones, a cambio de un tiempo de subida un 19~\% mayor. En los pasabanda, ambas respuestas son oscilatorias, como es propio de este tipo de filtro, ya que la salida en régimen permanente ante un escalón es nula.
+
+% ==================================================================
+\section{Selección del filtro a implementar}
+% ==================================================================
+
+Se propone para la síntesis e implementación física el \textbf{filtro pasabajos Bessel de orden~3}, coincidente con la propuesta inicial de la cátedra. La elección se fundamenta en los siguientes puntos:
+
+\begin{enumerate}
+	\item \textbf{Retardo de grupo y respuesta temporal.} Es el único de los cuatro diseños que conserva la propiedad característica de Bessel. Su retardo de grupo varía solo un 6,6~\% en la banda de paso, frente a 32,5~\% del LP Butterworth, y su respuesta al escalón tiene un sobrepico de 0,75~\%, frente a 8,15~\%. Esto preserva la forma de onda de las señales dentro de la banda útil.
+	
+	\item \textbf{El pasabanda Bessel no aporta esa ventaja.} La transformación LP$\to$BP destruye la linealidad de fase: su retardo varía un 70,9~\% en la banda de paso, de modo que no hay justificación para implementar un filtro de orden~6 con esta aproximación.
+	
+	\item \textbf{Baja sensibilidad.} La sección de segundo orden tiene $Q = 0{,}691$, el valor más bajo de todos los diseños. Las sensibilidades de $Q$ respecto de los componentes crecen con $Q$ en las topologías de realimentación positiva, por lo que un $Q$ bajo hace al circuito poco dependiente de las tolerancias de los componentes comerciales.
+	
+	\item \textbf{Simplicidad de implementación.} El orden~3 se realiza como una cascada de una sección de primer orden (polo real en 1322,7~Hz) y una sección de segundo orden ($f_0 = 1447{,}6$~Hz, $Q = 0{,}691$). Puede implementarse con dos amplificadores operacionales, es decir, un único circuito integrado doble.
+	
+	\item \textbf{Cumplimiento de la plantilla.} Con la normalización adoptada, el filtro satisface la atenuación de rechazo (27,85~dB $\ge$ 24~dB a 4~kHz). La atenuación de 3,01~dB en el borde de paso está contemplada por la excepción Bessel de la consigna.
+\end{enumerate}
+
+La función de transferencia objetivo del filtro a implementar, descompuesta en sus dos secciones, es:
+\begin{equation}
+	H_t(s) = \underbrace{\frac{\omega_{p1}}{s+\omega_{p1}}}_{\text{1.\textsuperscript{er} orden}}\cdot\underbrace{\frac{\omega_0^2}{s^2+\dfrac{\omega_0}{Q}\,s+\omega_0^2}}_{\text{2.\textsuperscript{o} orden}},
+	\qquad
+	\begin{aligned}
+		\omega_{p1} &= 8310{,}62~\text{rad/s}\ (f_{p1} = 1322{,}7~\text{Hz})\\
+		\omega_0 &= 9095{,}65~\text{rad/s}\ (f_0 = 1447{,}6~\text{Hz})\\
+		Q &= 0{,}691
+	\end{aligned}
+\end{equation}
+
+
+% ==================================================================
+\section{Síntesis circuital}
+% ==================================================================
+
+Para la realización física del filtro pasabajos Bessel de orden~3, la función de transferencia objetivo $H_t(s)$ se descompone en dos etapas en cascada (Figura~\ref{fig:esquema}): una celda activa de 2.\textsuperscript{o} orden en topología Sallen--Key de ganancia unitaria, seguida de una celda pasiva RC de 1.\textsuperscript{er} orden desacoplada mediante un seguidor de tensión. Ambas etapas utilizan los dos amplificadores de un TL072.
+
+Se ubica primero la etapa Sallen--Key porque su salida, al ser la de un amplificador operacional, tiene impedancia prácticamente nula y puede excitar la red $R_3C_3$ sin alterar su polo. El seguidor final, a su vez, entrega la señal con baja impedancia de salida.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{imagenes trabajo/esquema_circuital.png}
+	\caption{Esquema circuital del filtro pasabajos Bessel de orden~3, descompuesto en dos etapas.}
+	\label{fig:esquema}
+\end{figure}
+
+\subsection{Formulación de ecuaciones nodales (AO ideales)}
+
+Se considera a los amplificadores operacionales ideales: ganancia infinita, corriente de entrada nula e impedancia de salida nula. En consecuencia, las entradas no inversoras no toman corriente y en los nodos de salida de los AO no se plantea KCL, sino la ecuación del amplificador.
+
+\subsubsection{Etapa 1: celda activa Sallen--Key pasabajos (2.\textsuperscript{o} orden)}
+
+Se definen los nodos $V_A$ (unión de $R_1$, $R_2$ y $C_1$) y $V_B$ (entrada no inversora del AO1). Para generalidad, se plantea el amplificador con ganancia $K$ y luego se particulariza para el seguidor ($K=1$). Aplicando la ley de Kirchhoff de corrientes:
+
+\begin{align}
+	\text{Nodo A:}\quad & \frac{V_A - V_i}{R_1} + \frac{V_A - V_B}{R_2} + (V_A - V_{o1})\,sC_1 = 0 \label{eq:nodoA}\\[4pt]
+	\text{Nodo B:}\quad & \frac{V_B - V_A}{R_2} + V_B\,sC_2 = 0 \label{eq:nodoB}\\[4pt]
+	\text{AO ideal:}\quad & V_{o1} = K\,V_B \label{eq:ao1}
+\end{align}
+
+Resolviendo el sistema simbólico con SymPy, se obtiene la función de transferencia de la primera etapa $H_{c1}(s) = V_{o1}(s)/V_i(s)$:
+
+\begin{equation}
+	H_{c1}(s) = \frac{\dfrac{K}{R_1R_2C_1C_2}}{s^2 + s\left(\dfrac{1}{R_1C_1} + \dfrac{1}{R_2C_1} + \dfrac{1-K}{R_2C_2}\right) + \dfrac{1}{R_1R_2C_1C_2}}
+	= \frac{K\,\omega_0^2}{s^2 + \dfrac{\omega_0}{Q}\,s + \omega_0^2}
+	\label{eq:Hc1}
+\end{equation}
+
+Por comparación con la forma canónica de segundo orden, se identifican la frecuencia natural y el factor de calidad:
+
+\begin{equation}
+	\omega_0 = \frac{1}{\sqrt{R_1R_2C_1C_2}}
+	\label{eq:w0}
+\end{equation}
+
+\begin{equation}
+	Q = \frac{\sqrt{R_1R_2C_1C_2}}{C_2(R_1+R_2) + R_1C_1(1-K)}
+	\;\xrightarrow{\;K=1\;}\;
+	Q = \frac{\sqrt{R_1R_2C_1}}{\sqrt{C_2}\,(R_1+R_2)}
+	\label{eq:Q}
+\end{equation}
+
+Con el seguidor ($K=1$), la ganancia en continua de la etapa es unitaria y el término $(1-K)$ se anula, de modo que $Q$ queda determinado únicamente por las relaciones entre resistencias y capacitores.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{imagenes trabajo/ETAPA1.png}
+	\caption{Funciones de transferencia Etapa 1 obtenidas con SymPy.}
+	\label{fig:sympy1}
+\end{figure}
+
+\subsubsection{Etapa 2: celda pasiva RC de 1.\textsuperscript{er} orden con seguidor}
+
+La segunda etapa está formada por la red $R_3C_3$ y el AO2 en configuración seguidor de tensión ($K_2 = 1$). Siendo $V_X$ la tensión en la entrada no inversora del AO2, se aplica KCL en ese nodo:
+
+\begin{align}
+	\text{Nodo X:}\quad & \frac{V_X - V_{o1}}{R_3} + V_X\,sC_3 = 0 \label{eq:nodoX}\\[4pt]
+	\text{AO ideal:}\quad & V_o = V_X \label{eq:ao2}
+\end{align}
+
+Despejando, la función de transferencia de la segunda etapa $H_{c2}(s) = V_o(s)/V_{o1}(s)$ resulta:
+
+\begin{equation}
+	H_{c2}(s) = \frac{1}{1 + sR_3C_3} = \frac{\omega_{p1}}{s + \omega_{p1}},
+	\qquad \text{donde}\quad \omega_{p1} = \frac{1}{R_3C_3}
+	\label{eq:Hc2}
+\end{equation}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{imagenes trabajo/ETAPA2.png}
+	\caption{Funciones de transferencia Etapa 2 obtenidas con SymPy.}
+	\label{fig:sympy2}
+\end{figure}
+
+\subsubsection{Función de transferencia total}
+
+Como la salida del AO1 presenta impedancia nula, la red $R_3C_3$ no carga a la etapa Sallen--Key, y la transferencia total es el producto de ambas etapas. Esto se verificó resolviendo con SymPy el sistema completo de cinco ecuaciones (\ref{eq:nodoA})--(\ref{eq:ao2}) en forma simultánea:
+
+\begin{equation}
+	H_c(s) = H_{c1}(s)\,H_{c2}(s) = \frac{1}{\left(R_1R_2C_1C_2\,s^2 + C_2(R_1+R_2)\,s + 1\right)\left(R_3C_3\,s + 1\right)}
+	\label{eq:Hc}
+\end{equation}
+
+En las Figuras~\ref{fig:sympy1}--\ref{fig:sympy3} se muestran las salidas obtenidas del Notebook~02.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{imagenes trabajo/VerificacionCascada.png}
+	\caption{Verificación simbólica de la función de transferencia total en cascada.}
+	\label{fig:sympy3}
+\end{figure}
+
+\subsection{Selección de componentes comerciales y recálculo de parámetros}
+
+\subsubsection*{Criterio de escalado de impedancias y adopción de valores de serie E12}
+
+A partir de los polos objetivos obtenidos mediante la aproximación de Bessel de tercer orden normalizada en magnitud ($\omega_p = 2\pi \cdot 1000\text{ rad/s}$), la síntesis mediante igualación de coeficientes requiere determinar los valores de cuatro componentes pasivos para la etapa bicuadrática Sallen--Key de ganancia unitaria ($K_1 = 1$) y dos componentes para la sección pasabajos de primer orden ($K_2 = 1$). Siguiendo los criterios prácticos de escalado de impedancias (Daryanani, sec.~7.7), las resistencias se ubican en el rango de $1\text{ k}\Omega$ a $100\text{ k}\Omega$ y los capacitores entre $1\text{ nF}$ y $1\ \mu\text{F}$:
+\begin{itemize}
+	\item Valores resistivos inferiores a $1\text{ k}\Omega$ demandan excesiva corriente de salida al amplificador operacional y degradan su excursión lineal.
+	\item Impedancias superiores a $100\text{ k}\Omega$ incrementan el ruido térmico y vuelven el circuito vulnerable a las corrientes de polarización y a las capacidades parásitas del montaje en protoboard (del orden de $2\text{ a }5\text{ pF}$).
+\end{itemize}
+
+Para la etapa Sallen--Key se adopta el diseño de ganancia unitaria con resistencias iguales $R_1 = R_2 = 6.8\text{ k}\Omega$ (serie E12), lo que anula la sensibilidad del factor de calidad respecto de las resistencias ($S_{R_1}^Q = S_{R_2}^Q = 0$). A partir de $f_{0,\text{obj}} = 1447.62\text{ Hz}$ y $Q_{\text{obj}} = 0.6910$, los capacitores ideales resultan:
+\begin{equation}
+	C_{1,\text{ideal}} = \frac{2 Q_{\text{obj}}}{\omega_{0,\text{obj}} R_1} = 22.35\text{ nF}, \qquad
+	C_{2,\text{ideal}} = \frac{1}{2 Q_{\text{obj}} \omega_{0,\text{obj}} R_1} = 11.70\text{ nF}
+\end{equation}
+
+Estos valores se aproximan a los capacitores normalizados más próximos de la serie E12: $C_1 = 22\text{ nF}$ y $C_2 = 12\text{ nF}$. Para la etapa de primer orden ($f_{p1,\text{obj}} = 1322.68\text{ Hz}$), se fija un capacitor estándar $C_3 = 10\text{ nF}$, obteniéndose $R_{3,\text{ideal}} = (\omega_{p1,\text{obj}} C_3)^{-1} = 12.03\text{ k}\Omega$, que se implementa directamente con el valor comercial $R_3 = 12\text{ k}\Omega$. Se seleccionan capacitores de poliéster metalizado o cerámicos NP0/C0G por su bajo coeficiente térmico y mínima absorción dieléctrica.
+
+\begin{table}[H]
+	\centering
+	\caption{Lista de materiales (BOM) y comparación entre valores ideales y comerciales (Serie E12).}
+	\label{tab:bom}
+	\renewcommand{\arraystretch}{1.2}
+	\small
+	\begin{tabular}{@{}lllll>{\raggedright\arraybackslash}p{4.3cm}@{}}
+		\toprule
+		\rowcolor{headerbg}
+		\textbf{Etapa} & \textbf{Ref.} & \textbf{Valor ideal} & \textbf{Comercial} & \textbf{Tolerancia} & \textbf{Criterio de selección} \\
+		\midrule
+		Etapa 1 (2.º orden) & $R_1$ & $6{,}80\text{ k}\Omega$ & $6{,}8\text{ k}\Omega$ & $\pm 1\%$ ($\pm 5\%$) & Impedancia media; baja carga \\
+		Etapa 1 (2.º orden) & $R_2$ & $6{,}80\text{ k}\Omega$ & $6{,}8\text{ k}\Omega$ & $\pm 1\%$ ($\pm 5\%$) & Igualación $R_1=R_2$ ($S_R^Q = 0$) \\
+		Etapa 1 (2.º orden) & $C_1$ & $22{,}35\text{ nF}$ & $22\text{ nF}$ & $\pm 5\%$ / $\pm 10\%$ & Poliéster / NP0; desvío $-1{,}57\%$ \\
+		Etapa 1 (2.º orden) & $C_2$ & $11{,}70\text{ nF}$ & $12\text{ nF}$ & $\pm 5\%$ / $\pm 10\%$ & Poliéster / NP0; desvío $+2{,}56\%$ \\
+		Etapa 2 (1.er orden) & $R_3$ & $12{,}03\text{ k}\Omega$ & $12\text{ k}\Omega$ & $\pm 1\%$ ($\pm 5\%$) & Fija polo real $f_{p1}$ ($\Delta = -0{,}25\%$) \\
+		Etapa 2 (1.er orden) & $C_3$ & $10{,}00\text{ nF}$ & $10\text{ nF}$ & $\pm 5\%$ / $\pm 10\%$ & Valor base serie E12 \\
+		Activos (Etapas 1 y 2) & $U_1$ & $2\times$ AO ideal & \texttt{TL072CP} & Hoja de datos & Doble JFET, DIP-8, $\pm 12\text{ V}$ \\
+		Desacoplo fuente & $C_{d1,2}$ & $100\text{ nF}$ & $2\times 100\text{ nF}$ & $\pm 10\%$ cerámico & Filtrado de rieles $+V_{CC}$ y $-V_{EE}$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsubsection*{Recálculo de parámetros característicos con valores comerciales}
+
+Al sustituir los valores nominales comerciales en las expresiones simbólicas derivadas para cada etapa, se obtienen los parámetros efectivos del prototipo:
+\begin{align}
+	f_{0,\text{com}} &= \frac{1}{2\pi \sqrt{R_1 R_2 C_1 C_2}} = \frac{1}{2\pi \sqrt{(6.8\text{ k}\Omega)^2 (22\text{ nF})(12\text{ nF})}} = 1440.49\text{ Hz} \quad (\Delta = -0.49\%) \\
+	Q_{\text{com}} &= \frac{\sqrt{C_1 R_1 R_2}}{\sqrt{C_2}(R_1 + R_2)} = \frac{1}{2}\sqrt{\frac{22\text{ nF}}{12\text{ nF}}} = 0.6770 \quad (\Delta = -2.03\%) \\
+	f_{p1,\text{com}} &= \frac{1}{2\pi R_3 C_3} = \frac{1}{2\pi (12\text{ k}\Omega)(10\text{ nF})} = 1326.29\text{ Hz} \quad (\Delta = +0.27\%)
+\end{align}
+
+Los desvíos introducidos por la discretización a serie E12 son inferiores al $0.5\%$ en las frecuencias características de ambas etapas y del $-2.03\%$ en el factor de calidad. En consecuencia, la frecuencia de corte global a $-3\text{ dB}$ y el retardo de grupo plano en la banda de paso permanecen prácticamente inalterados respecto de la función objetivo ideal.
+
+\subsubsection*{Justificación y verificación eléctrica del amplificador operacional}
+
+Para implementar ambas etapas en un único encapsulado DIP-8 se selecciona el amplificador operacional doble \texttt{TL072} (Texas Instruments), con etapa de entrada JFET. La verificación frente a sus especificaciones nominales (alimentado con fuente simétrica $V_{CC} = +12\text{ V}$ y $V_{EE} = -12\text{ V}$, con capacitores de desacoplo de $100\text{ nF}$ a masa en ambos rieles) arroja los siguientes márgenes de diseño:
+
+\begin{enumerate}
+	\item \textbf{Producto ganancia--ancho de banda ($\text{GBW}$):} El \texttt{TL072} posee un $\text{GBW} = 3\text{ MHz}$ típico. Dado que ambas etapas operan en configuración seguidor ($K_1 = K_2 = 1$), la relación respecto de la frecuencia característica de la etapa bicuadrática resulta:
+	\begin{equation}
+		\frac{\text{GBW}}{f_{0,\text{com}}} = \frac{3\text{ MHz}}{1440.49\text{ Hz}} \approx 2083
+	\end{equation}
+	Este margen supera ampliamente el criterio conservador de diseño ($\text{GBW} \ge 100\,f_0$), evitando corrimientos de fase parásitos dentro de la banda de interés ($f \le 10\text{ kHz}$).
+	
+	\item \textbf{Velocidad de respuesta (\textit{Slew Rate}):} Para una señal senoidal exigente de amplitud pico $V_{p,\text{máx}} = 5\text{ V}$ en el borde de la banda de rechazo ($f_s = 4\text{ kHz}$), la pendiente máxima requerida es:
+	\begin{equation}
+		\text{SR}_{\text{req}} = 2\pi f_s V_{p,\text{máx}} = 2\pi (4000\text{ Hz})(5\text{ V}) \approx 0.1257\text{ V/}\mu\text{s}
+	\end{equation}
+	El dispositivo garantiza un $\text{SR} = 13\text{ V/}\mu\text{s}$ típico ($8\text{ V/}\mu\text{s}$ mínimo), proporcionando un factor de seguridad superior a $100\times$ y descartando distorsión por limitación de pendiente.
+	
+	\item \textbf{Excursión de salida, rango de modo común y carga:} Con alimentación de $\pm 12\text{ V}$, la hoja de datos especifica una excursión de salida lineal de $\pm 10\text{ V}$ sobre cargas $R_L \ge 2\text{ k}\Omega$ (y $\pm 12\text{ V}$ típico para $R_L \ge 10\text{ k}\Omega$), así como un rango de tensión de entrada en modo común de $-8\text{ V}$ a $+12\text{ V}$. Dado que la ganancia en continua es unitaria y que el factor de calidad es subcrítico ($Q_{\text{com}} = 0.6770 < 0.707$), la etapa Sallen--Key no presenta sobrepico interno de resonancia ($|H_1(j\omega)| \le 1$ para toda frecuencia). Por lo tanto, señales de entrada de hasta $9\text{ V}_p$ ($18\text{ V}_{pp}$) operan sin saturación en los nodos internos ni en la salida final, mientras que la impedancia de entrada de la etapa siguiente ($R_3 = 12\text{ k}\Omega$) y la punta del osciloscopio ($1\text{ M}\Omega \parallel 15\text{ pF}$) no sobrecargan la salida de los operacionales.
+\end{enumerate}
+
+
+% ==================================================================
+\section{Análisis de sensibilidades y propagación de tolerancias}
+\label{sec:sensibilidades}
+% ==================================================================
+
+\subsection{Definición de sensibilidad normalizada y criterio de análisis}
+
+En la implementación física de filtros analógicos activos, los componentes pasivos presentan dispersiones respecto de su valor nominal debido a tolerancias de fabricación, derivas térmicas y envejecimiento. Para cuantificar el impacto relativo que produce una variación diferencial en un componente $x$ sobre un parámetro característico $P$ del filtro ($\omega_0$, $Q$ o $\omega_{p1}$), se emplea la sensibilidad normalizada de primer orden:
+\begin{equation}
+	S_x^P = \lim_{\Delta x \to 0} \frac{\Delta P / P}{\Delta x / x} = \frac{x}{P}\frac{\partial P}{\partial x} = \frac{\partial (\ln P)}{\partial (\ln x)}
+	\label{eq:sensibilidad_def}
+\end{equation}
+Para variaciones pequeñas ($\lvert \Delta x / x \rvert \ll 1$), la desviación relativa del parámetro se aproxima linealmente mediante $\Delta P / P \approx S_x^P \, (\Delta x / x)$.
+
+Siguiendo la metodología de diseño y verificación simbólica, las derivadas parciales de \eqref{eq:sensibilidad_def} se calcularon en \texttt{SymPy} sobre las expresiones generales de la topología \textbf{antes de imponer condiciones de igualdad entre resistencias} ($R_1 = R_2$), evitando anular términos cruzados durante la diferenciación. Asimismo, dado que la segunda etapa del filtro en cascada es una sección pasabajos RC con seguidor de primer orden, el factor de calidad $Q$ no resulta aplicable a dicho bloque; en su lugar, se estudia la sensibilidad de la frecuencia de su polo real, $\omega_{p1} = (R_3 C_3)^{-1}$.
+
+\subsection{Derivación simbólica y validación mediante perturbaciones finitas}
+
+Para la \textbf{Etapa 1 (Sallen--Key pasabajos de segundo orden con ganancia unitaria $K_1 = 1$)}, los parámetros característicos en función de sus cuatro elementos pasivos independientes son:
+\begin{equation}
+	\omega_0(R_1, R_2, C_1, C_2) = \frac{1}{\sqrt{R_1 R_2 C_1 C_2}}, \qquad
+	Q(R_1, R_2, C_1, C_2) = \frac{\sqrt{C_1 R_1 R_2}}{\sqrt{C_2}\,(R_1 + R_2)}
+	\label{eq:param_sk_indep}
+\end{equation}
+Aplicando el operador \eqref{eq:sensibilidad_def} sobre \eqref{eq:param_sk_indep} y sobre $\omega_{p1}(R_3, C_3) = (R_3 C_3)^{-1}$ (Etapa 2), se obtienen las siguientes sensibilidades simbólicas exactas:
+\begin{align}
+	S_{R_1}^{\omega_0} &= S_{R_2}^{\omega_0} = S_{C_1}^{\omega_0} = S_{C_2}^{\omega_0} = -\frac{1}{2} \\[4pt]
+	S_{R_1}^{Q} &= \frac{R_2 - R_1}{2\,(R_1 + R_2)}, \qquad
+	S_{R_2}^{Q} = \frac{R_1 - R_2}{2\,(R_1 + R_2)} \\[4pt]
+	S_{C_1}^{Q} &= +\frac{1}{2}, \qquad
+	S_{C_2}^{Q} = -\frac{1}{2} \\[4pt]
+	S_{R_3}^{\omega_{p1}} &= -1, \qquad
+	S_{C_3}^{\omega_{p1}} = -1
+\end{align}
+
+Para validar numéricamente las expresiones analíticas, cada componente $x_i$ se perturbó de forma independiente en $\delta = \pm 1\%$ alrededor de su valor comercial E12 ($R_1 = R_2 = 6{,}8\,\text{k}\Omega$, $C_1 = 22\,\text{nF}$, $C_2 = 12\,\text{nF}$, $R_3 = 12\,\text{k}\Omega$, $C_3 = 10\,\text{nF}$), estimando la sensibilidad por diferencias finitas centradas:
+\begin{equation}
+	S_{x_i,\text{num}}^{P} \approx \frac{P(1{,}01\,x_i) - P(0{,}99\,x_i)}{2\,\delta\,P(x_i)} = \frac{P(1{,}01\,x_i) - P(0{,}99\,x_i)}{0{,}02\,P(x_i)}
+	\label{eq:pert_finita}
+\end{equation}
+
+En el Cuadro~\ref{tab:sensibilidades} se presentan las expresiones simbólicas, su evaluación en el punto de diseño comercial y el contraste frente a las perturbaciones finitas de $\pm 1\%$.
+
+\begin{table}[H]
+	\centering
+	\caption{Sensibilidades simbólicas, evaluación comercial (serie E12) y validación por perturbaciones finitas ($\pm 1\text{\%}$).}
+	\label{tab:sensibilidades}
+	\renewcommand{\arraystretch}{1.3}
+	\setlength{\tabcolsep}{4.5pt}
+	\small
+	\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.35cm} l c c *{2}{>{\centering\arraybackslash}p{1.65cm}} @{}}
+		\toprule
+		\textbf{Etapa} & \textbf{Comp. ($x$)} & \textbf{Parám. ($P$)} & \textbf{Expresión simbólica ($S_x^P$)} & \textbf{Valor analítico} & \textbf{Pert. $\pm 1\%$} \\
+		\midrule
+		\multirow{8}{2.35cm}{Etapa 1\\(Sallen--Key)} 
+		& $R_1 = 6{,}8\,\text{k}\Omega$ & $\omega_0$ & $-1/2$ & $-0{,}5000$ & $-0{,}5000$ \\
+		& $R_2 = 6{,}8\,\text{k}\Omega$ & $\omega_0$ & $-1/2$ & $-0{,}5000$ & $-0{,}5000$ \\
+		& $C_1 = 22\,\text{nF}$        & $\omega_0$ & $-1/2$ & $-0{,}5000$ & $-0{,}5000$ \\
+		& $C_2 = 12\,\text{nF}$        & $\omega_0$ & $-1/2$ & $-0{,}5000$ & $-0{,}5000$ \\
+		\cmidrule(lr){2-6}
+		& $R_1 = 6{,}8\,\text{k}\Omega$ & $Q$ & $\dfrac{R_2 - R_1}{2(R_1 + R_2)}$ & $\phantom{-}0{,}0000$ & $\phantom{-}0{,}0000$ \\[8pt]
+		& $R_2 = 6{,}8\,\text{k}\Omega$ & $Q$ & $\dfrac{R_1 - R_2}{2(R_1 + R_2)}$ & $\phantom{-}0{,}0000$ & $\phantom{-}0{,}0000$ \\[6pt]
+		& $C_1 = 22\,\text{nF}$        & $Q$ & $+1/2$ & $+0{,}5000$ & $+0{,}5000$ \\
+		& $C_2 = 12\,\text{nF}$        & $Q$ & $-1/2$ & $-0{,}5000$ & $-0{,}5000$ \\
+		\midrule
+		\multirow{2}{2.35cm}{Etapa 2\\(1.\textsuperscript{er} orden)} 
+		& $R_3 = 12\,\text{k}\Omega$   & $\omega_{p1}$ & $-1$ & $-1{,}0000$ & $-1{,}0001$ \\
+		& $C_3 = 10\,\text{nF}$        & $\omega_{p1}$ & $-1$ & $-1{,}0000$ & $-1{,}0001$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La coincidencia entre las columnas analítica y numérica alcanza las cuatro cifras significativas (la mínima diferencia de $10^{-4}$ en $\omega_{p1}$ obedece al término de segundo orden $\delta^2 = 10^{-4}$ propio de la expansión de Taylor de $(1 \pm \delta)^{-1}$).
+
+\subsection{Propagación de tolerancias del 5\,\% y verificación con componentes reales}
+
+Considerando una tolerancia nominal de $\pm 5\,\%$ en resistores y capacitores, se evaluó tanto el peor caso determinístico ($\sum |S_{x_i}^P|\,|\Delta x_i / x_i|$) como la propagación estadística por suma en cuadratura ($\text{RSS} = \sqrt{\sum (S_{x_i}^P\,\Delta x_i/x_i)^2}$), contrastándolas con la variación exacta producida por los valores reales medidos con multímetro antes del montaje:
+
+\begin{table}[htbp]
+	\centering
+	\footnotesize
+	\setlength{\tabcolsep}{4.5pt}
+	\caption{Propagación de tolerancias del 5\,\% y contraste entre predicción lineal y variación real medida.}
+	\label{tab:propagacion_real}
+	\begin{tabular}{@{}lcccccc@{}}
+		\toprule
+		\textbf{Parámetro} & \textbf{Nominal} & \textbf{Medido} & \textbf{Var. exacta} & \textbf{Pred. lineal} & \textbf{Peor caso} & \textbf{RSS} \\
+		\midrule
+		$\omega_0$ [rad/s]    & 9050,84 & 9264,81 & $+2,36\,\%$ & $+2,30\,\%$ & $\pm 10,00\,\%$ & $\pm 5,00\,\%$ \\
+		$Q$                   & 0,6770  & 0,6622  & $-2,18\,\%$ & $-2,20\,\%$ & $\pm 5,00\,\%$  & $\pm 3,54\,\%$ \\
+		$\omega_{p1}$ [rad/s] & 8333,33 & 8271,50 & $-0,74\,\%$ & $-0,75\,\%$ & $\pm 10,00\,\%$ & $\pm 7,07\,\%$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La concordancia entre la predicción lineal de primer orden y la variación exacta ($+2,30\,\%$ vs. $+2,36\,\%$ en $\omega_0$ y $-2,20\,\%$ vs. $-2,18\,\%$ en $Q$) confirma que el modelo diferencial es válido en todo el rango de dispersión real de los componentes.
+
+
+
+
+% ==================================================================
+\section{Simulación circuital en LTspice}
+% ==================================================================
+
+\subsection{Configuración del netlist y modelos de amplificador operacional}
+
+Para verificar el comportamiento del filtro sintetizado antes de su montaje físico, se elaboró el netlist ejecutable \texttt{LP\_Bessel\_Orden3\_Grupo4.cir} en \textbf{LTspice}, empleando los valores comerciales normalizados de la serie E12 ($R_1 = R_2 = 6{,}8\,\text{k}\Omega$, $C_1 = 22\,\text{nF}$, $C_2 = 12\,\text{nF}$, $R_3 = 12\,\text{k}\Omega$ y $C_3 = 10\,\text{nF}$) y alimentación simétrica $V_{CC} = +12\,\text{V}$, $V_{EE} = -12\,\text{V}$.
+
+Con el fin de evaluar el impacto de las no idealidades del amplificador operacional sobre la función de transferencia teórica, el netlist instancia en paralelo dos ramas idénticas excitadas por la misma fuente $V_{\text{in}}$:
+\begin{enumerate}
+	\item \textbf{Rama ideal (\texttt{V(vout\_ideal)}):} utiliza una fuente controlada de tensión (\texttt{OPAMP\_IDEAL}) con ganancia diferencial de lazo abierto $A_{ol} = 10^6\,\text{V/V}$ ($120\,\text{dB}$), impedancia de entrada infinita e impedancia de salida nula.
+	\item \textbf{Rama con macromodelo TL072 (\texttt{V(vout)}):} emplea el subcircuito \texttt{TL072\_COMERCIAL}, un \emph{macromodelo conductual} parametrizado a partir de las especificaciones nominales de la hoja de datos de Texas Instruments: ganancia de lazo abierto $A_{ol} = 106\,\text{dB}$, producto ganancia--ancho de banda $\text{GBW} = 3\,\text{MHz}$, velocidad de subida $\text{SR} = 13\,\text{V/}\mu\text{s}$, resistencia de entrada $R_{\text{in}} = 10^{12}\,\Omega$, resistencia de salida $R_{\text{out}} = 100\,\Omega$ y saturación lineal acotada a $[V_{EE} + 1{,}5\,\text{V},\; V_{CC} - 1{,}5\,\text{V}] = \pm 10{,}5\,\text{V}$. Se deja constancia explícita de que este bloque constituye un modelo conductual de nivel de sistema destinado a capturar efectos dominantes de polo interno, limitación de \emph{slew rate} y excursión de salida, y no un modelo físico transistorizado provisto por el fabricante.
+\end{enumerate}
+
+\subsection{Análisis en frecuencia (barrido AC)}
+
+Se ejecutó un barrido en pequeña señal (\texttt{.ac dec 200 10 100k}) entre $10\,\text{Hz}$ y $100\,\text{kHz}$ con $200\,\text{puntos/década}$. La Figura~\ref{fig:ltspice_ac} superpone las curvas de magnitud (en $\text{dB}$) y fase desenrollada (en grados) correspondientes a las salidas \texttt{V(vout)} y \texttt{V(vout\_ideal)}.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=0.95\textwidth]{imagenes trabajo/VoutVSVoutideal.png}
+	\caption{Respuesta en frecuencia (magnitud y fase) simulada en LTspice entre $10\,\text{Hz}$ y $100\,\text{kHz}$: contraste entre el circuito con AO ideal (\texttt{V(vout\_ideal)}, azul) y el macromodelo conductual del TL072 (\texttt{V(vout)}, verde).}
+	\label{fig:ltspice_ac}
+\end{figure}
+
+Del contraste entre ambas respuestas se destacan dos observaciones principales:
+\begin{itemize}
+	\item \textbf{Concordancia exacta en banda útil y transición ($10\,\text{Hz}$ a $30\,\text{kHz}$):} ambas curvas resultan indistinguibles en todo el rango de interés. La atenuación de $-3{,}01\,\text{dB}$ se alcanza en $f_c = 977{,}6\,\text{Hz}$ (con $-3{,}16\,\text{dB}$ en $f_p = 1\,\text{kHz}$), la pendiente asintótica de caída alcanza los $-60\,\text{dB/década}$ propios de un sistema de tercer orden ($3\,\text{polos} \times -20\,\text{dB/década}$) y en el borde de rechazo ($f_s = 4\,\text{kHz}$) la atenuación es de $27{,}96\,\text{dB}$, superando con holgura la cota mínima de $24\,\text{dB}$.
+	\item \textbf{Desviación por polo interno en alta frecuencia ($f > 40\,\text{kHz}$):} mientras el modelo ideal estabiliza su fase asintótica en $-270^\circ$ ($3 \times -90^\circ$), el macromodelo del TL072 introduce un desplazamiento de fase adicional que alcanza aproximadamente $-335^\circ$ a $100\,\text{kHz}$, acompañado de un piso de atenuación cercano a $-103\,\text{dB}$. Este fenómeno responde a la caída de ganancia de lazo del operacional ($\text{GBW} = 3\,\text{MHz}$) y al acoplamiento directo de la señal hacia la salida a través del capacitor de realimentación $C_1$ sobre la resistencia finita de salida $R_{\text{out}} = 100\,\Omega$.
+\end{itemize}
+
+\subsection{Análisis transitorio en el dominio temporal}
+
+Para validar la integridad de la señal, la selectividad efectiva y la ausencia de saturación bajo excitación real, se efectuaron cuatro simulaciones transitorias (\texttt{.tran}) sobre la rama con \texttt{TL072\_COMERCIAL}:
+
+\begin{enumerate}
+	\item \textbf{Transmisión en banda de paso ($f = 500\,\text{Hz}$, $V_{\text{in}} = 1\,\text{V}_p$):} en la Figura~\ref{fig:ltspice_tran_paso} se observa que, ante una senoidal de $500\,\text{Hz}$ y $1{,}0\,\text{V}_p$, la salida alcanza en régimen permanente una amplitud pico de $0{,}92\,\text{V}$ ($-0{,}73\,\text{dB}$), sin distorsión armónica ni sobreimpulso en el arranque. El desplazamiento temporal entre los máximos de entrada y salida es $\Delta t \approx 0{,}28\,\text{ms}$ ($282\,\mu\text{s}$), coincidente con el retardo de grupo plano calculado analíticamente.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth]{imagenes trabajo/VoutVSVin500Hz.png}
+		\caption{Simulación transitoria en banda de paso ($f = 500\,\text{Hz}$, $V_{\text{in}} = 1\,\text{V}_p$): señal de entrada \texttt{V(in)} (azul) y salida filtrada \texttt{V(vout)} (verde) mostrando atenuación de $-0{,}73\,\text{dB}$ y retardo temporal de $0{,}28\,\text{ms}$.}
+		\label{fig:ltspice_tran_paso}
+	\end{figure}
+	
+	\item \textbf{Atenuación en banda de rechazo ($f_s = 4000\,\text{Hz}$, $V_{\text{in}} = 1\,\text{V}_p$):} la Figura~\ref{fig:ltspice_tran_rechazo} ilustra la respuesta frente a un tono ubicado en el inicio de la banda de rechazo. Tras un breve transitorio inicial de encendido de aproximadamente $0{,}6\,\text{ms}$ —originado por el escalón de envolvente al conmutar la senoidal en $t = 0$, que genera un pico transitorio de $\approx 0{,}16\,\text{V}$ en $t \approx 0{,}22\,\text{ms}$—, la señal en régimen permanente queda reducida a $V_{\text{out},p} \approx 40\,\text{mV}$ ($20\log_{10}(0{,}040/1{,}0) = -27{,}96\,\text{dB}$), verificando el rechazo especificado.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth]{imagenes trabajo/VoutVSVin4kHz.png}
+		\caption{Simulación transitoria en banda de rechazo ($f_s = 4000\,\text{Hz}$, $V_{\text{in}} = 1\,\text{V}_p$): atenuación en régimen permanente a $V_{\text{out},p} \approx 40\,\text{mV}$ ($\approx -28\,\text{dB}$).}
+		\label{fig:ltspice_tran_rechazo}
+	\end{figure}
+	
+	\item \textbf{Verificación de excursión máxima sin saturación ($f = 500\,\text{Hz}$, $V_{\text{in}} = 5\,\text{V}_p$):} para comprobar el margen dinámico frente a señales de gran amplitud ($10\,\text{V}_{pp}$), se monitorearon simultáneamente el nodo intermedio \texttt{V(vo1)} (salida de la etapa Sallen--Key) y la salida final \texttt{V(vout)} (Figura~\ref{fig:ltspice_nosat}). Ambas tensiones presentan senoidales simétricas libres de recorte, con picos de $4{,}90\,\text{V}$ en \texttt{V(vo1)} y $4{,}59\,\text{V}$ en \texttt{V(vout)}, muy por debajo del límite lineal de $\pm 10{,}5\,\text{V}$ del TL072 alimentado con $\pm 12\,\text{V}$. Asimismo, se verifica la ausencia de sobrepico interno en la etapa de segundo orden debido a su bajo factor de calidad ($Q = 0{,}677 < 0{,}707$).
+	\item \textbf{Respuesta temporal al escalón unitario:} finalmente, se excitó el filtro con un pulso de $0\,\text{V}$ a $1\,\text{V}$ aplicado en $t = 1\,\text{ms}$ (\texttt{PULSE(0 1 1m 1u 1u 10m 20m)}). Como muestra la Figura~\ref{fig:ltspice_escalon}, la tensión de salida asciende de manera suave y monótona hasta el régimen estacionario con un sobrepico prácticamente nulo ($< 0{,}5\%$) y sin oscilaciones parásitas (\emph{ringing}), evidenciando la principal ventaja temporal de la aproximación de Bessel.
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth]{imagenes trabajo/VoutVSVout01500Hz.png}
+		\caption{Prueba de excursión máxima sin saturación ($f = 500\,\text{Hz}$, $V_{\text{in}} = 5\,\text{V}_p$): salida intermedia de la etapa Sallen--Key \texttt{V(vo1)} (azul, $4{,}90\,\text{V}_p$) y salida total \texttt{V(vout)} (verde, $4{,}59\,\text{V}_p$).}
+		\label{fig:ltspice_nosat}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\centering
+		\includegraphics[width=0.95\textwidth]{imagenes trabajo/RespAlEscalon.png}
+		\caption{Respuesta temporal al escalón de $1\,\text{V}$ en $t = 1\,\text{ms}$: transición monótona sin sobrepico significativo ni oscilaciones.}
+		\label{fig:ltspice_escalon}
+	\end{figure}
+\end{enumerate}
+
+El Cuadro~\ref{tab:resumen_ltspice} sintetiza los resultados numéricos obtenidos en las simulaciones de LTspice frente a los valores teóricos calculados sobre el circuito comercial E12.
+
+\begin{table}[H]
+	\centering
+	\caption{Resumen comparativo entre predicción analítica (E12) y simulación en LTspice (\texttt{TL072\_COMERCIAL}).}
+	\label{tab:resumen_ltspice}
+	\renewcommand{\arraystretch}{1.25}
+	\setlength{\tabcolsep}{5pt}
+	\small
+	\begin{tabular}{@{} >{\raggedright\arraybackslash}p{4.3cm} c c >{\centering\arraybackslash}p{3.0cm} @{}}
+		\toprule
+		\textbf{Métrica / Régimen de prueba} & \textbf{Cálculo analítico (E12)} & \textbf{Simulación LTspice} & \textbf{Cumplimiento} \\
+		\midrule
+		Frecuencia de corte ($-3{,}01\,\text{dB}$) & $977{,}6\,\text{Hz}$ & $977{,}6\,\text{Hz}$ & Sí (criterio Bessel) \\
+		Pendiente asintótica ($f \gg f_c$) & $-60{,}0\,\text{dB/déc}$ & $-60{,}0\,\text{dB/déc}$ & Sí (orden 3) \\
+		Ganancia en banda de paso ($500\,\text{Hz}$) & $-0{,}73\,\text{dB}$ ($0{,}919\,\text{V/V}$) & $-0{,}73\,\text{dB}$ ($0{,}92\,\text{V}_p$) & Sí ($A \le 1\,\text{dB}$) \\
+		Retardo temporal en paso ($500\,\text{Hz}$) & $0{,}282\,\text{ms}$ & $0{,}28\,\text{ms}$ & Sí (retardo plano) \\
+		Atenuación en rechazo ($4000\,\text{Hz}$) & $27{,}96\,\text{dB}$ ($40{,}0\,\text{mV/V}$) & $28{,}0\,\text{dB}$ ($40\,\text{mV}_p$) & Sí ($A \ge 24\,\text{dB}$) \\
+		Excursión máxima ($5\,\text{V}_p$ a $500\,\text{Hz}$) & $4{,}59\,\text{V}_p$ sin recorte & $4{,}59\,\text{V}_p$ sin recorte & Sí ($\pm 12\,\text{V}$ DC) \\
+		Sobrepico en respuesta al escalón & $< 0{,}5\%$ & $< 0{,}5\%$ & Sí (fase lineal) \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+% ==================================================================
+\section{Implementación física y mediciones de laboratorio}
+% ==================================================================
+
+\subsection{Componentes reales medidos y tolerancias}
+Previo al armado en protoboard, cada componente pasivo fue medido individualmente para registrar su desviación respecto del valor nominal comercial (serie E12, tolerancia nominal $\pm 5\,\%$). Todos los elementos verificaron desviaciones inferiores al $3\,\%$, asegurando que los polos reales permanezcan dentro de la envolvente teórica esperada.
+
+\begin{table}[htbp]
+	\centering
+	\caption{Valores nominales (serie E12) y valores reales medidos en laboratorio previo al montaje.}
+	\label{tab:componentes_reales}
+	\renewcommand{\arraystretch}{1.25}
+	\begin{tabular}{@{}lcccc@{}}
+		\toprule
+		\rowcolor{headerbg}
+		\textbf{Componente} & \textbf{Etapa} & \textbf{Valor nominal} & \textbf{Valor medido} & \textbf{Desvío relativo [\%]} \\
+		\midrule
+		$R_1$ & Etapa 1 (Sallen--Key) & $6{,}80\,\text{k}\Omega$ & $6{,}68\,\text{k}\Omega$ & $-1{,}76\,\%$ \\
+		$R_2$ & Etapa 1 (Sallen--Key) & $6{,}80\,\text{k}\Omega$ & $6{,}68\,\text{k}\Omega$ & $-1{,}76\,\%$ \\
+		$C_1$ & Etapa 1 (Sallen--Key) & $22{,}0\,\text{nF}$      & $21{,}4\,\text{nF}$      & $-2{,}73\,\%$ \\
+		$C_2$ & Etapa 1 (Sallen--Key) & $12{,}0\,\text{nF}$      & $12{,}2\,\text{nF}$      & $+1{,}67\,\%$ \\
+		$R_3$ & Etapa 2 (1.er orden)  & $12{,}0\,\text{k}\Omega$ & $11{,}97\,\text{k}\Omega$& $-0{,}25\,\%$ \\
+		$C_3$ & Etapa 2 (1.er orden)  & $10{,}0\,\text{nF}$      & $10{,}1\,\text{nF}$      & $+1{,}00\,\%$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Instrumental utilizado y condiciones de ensayo}
+El circuito se implementó utilizando un circuito integrado \textbf{TL072CP} (doble amplificador operacional JFET), desacoplando ambos rieles de alimentación ($V_{CC} = +12\,\text{V}$ y $V_{EE} = -12\,\text{V}$) mediante capacitores cerámicos de $100\,\text{nF}$ conectados lo más cerca posible de los pines de alimentación del integrado.
+
+Las condiciones y criterios de medición fueron los siguientes:
+\begin{itemize}
+	\item \textbf{Excitación de entrada:} Señal senoidal proveniente del generador de funciones con amplitud nominal constante de $V_{\text{in}} \approx 1\,\text{V}_p$ ($V_{\text{in,rms}} \approx 0{,}695\,\text{V}_{\text{rms}}$), operando dentro de la región lineal y con amplio margen respecto del \textit{slew rate} del TL072.
+	\item \textbf{Condición de carga:} Salida medida directamente mediante punta de osciloscopio en modo $\times 10$ ($Z_{\text{in}} = 10\,\text{M}\Omega \parallel 15\,\text{pF}$), equivalente a circuito abierto para la baja impedancia de salida del seguidor de tensión.
+	\item \textbf{Criterio de signo de fase:} Se midió el retardo temporal $\Delta t$ entre los cruces por cero ascendentes de $V_{\text{in}}(t)$ (canal 1, referencia) y $V_{\text{out}}(t)$ (canal 2). Dado que el filtro introduce atraso de fase en todo el espectro, el desfasaje se calculó como:
+	\begin{equation}
+		\phi(f) = -360^\circ \cdot f \cdot \Delta t
+	\end{equation}
+\end{itemize}
+
+\subsection{Barrido experimental en frecuencia}
+Se efectuó un barrido de $10$ frecuencias desde $100\,\text{Hz}$ hasta $10\,\text{kHz}$, cubriendo la banda de paso ($f \le 1\,\text{kHz}$), la zona de transición y la banda de rechazo ($f \ge 4\,\text{kHz}$).
+
+\begin{table}[htbp]
+	\centering
+	\caption{Mediciones experimentales en laboratorio sobre el prototipo armado ($V_{CC} = \pm 12\,\text{V}$).}
+	\label{tab:mediciones_lab}
+	\renewcommand{\arraystretch}{1.22}
+	\resizebox{\textwidth}{!}{%
+		\begin{tabular}{@{}cccccc@{}}
+			\toprule
+			\rowcolor{headerbg}
+			\textbf{Frecuencia $f$ [Hz]} & \textbf{$V_{\text{in,rms}}$ [V]} & \textbf{$V_{\text{out,rms}}$ [V]} & \textbf{$|H(jf)|$ [dB]} & \textbf{Retardo $\Delta t$ [$\mu$s]} & \textbf{Fase $\phi_{\text{med}}$ [$^\circ$]} \\
+			\midrule
+			$100$   & $0{,}718$ & $0{,}7300$  & $+0{,}14$  & $360$ & $-13{,}0^\circ$  \\
+			$300$   & $0{,}697$ & $0{,}6710$  & $-0{,}33$  & $320$ & $-34{,}6^\circ$  \\
+			$500$   & $0{,}694$ & $0{,}6420$  & $-0{,}68$  & $310$ & $-55{,}8^\circ$  \\
+			$800$   & $0{,}695$ & $0{,}5560$  & $-1{,}94$  & $300$ & $-86{,}4^\circ$  \\
+			$1000$  & $0{,}695$ & $0{,}4940$  & $-2{,}97$  & $296$ & $-106{,}6^\circ$ \\
+			$1500$  & $0{,}697$ & $0{,}2260$  & $-9{,}78$  & $284$ & $-153{,}4^\circ$ \\
+			$2500$  & $0{,}697$ & $0{,}1130$  & $-15{,}80$ & $212$ & $-190{,}8^\circ$ \\
+			$4000$  & $0{,}690$ & $0{,}0310$  & $-26{,}95$ & $114$ & $-164{,}2^\circ$ \\
+			$6000$  & $0{,}696$ & $0{,}0093$  & $-37{,}48$ & $110$ & $-237{,}6^\circ$ \\
+			$10000$ & $0{,}696$ & $0{,}00242$ & $-49{,}18$ & $80$  & $-288{,}0^\circ$ \\
+			\bottomrule
+		\end{tabular}%
+	}
+\end{table}
+
+
+ \begin{figure}[htbp]
+	     \centering
+	     \includegraphics[width=0.65\textwidth]{circuitoFisico.jpeg}
+	     \caption{Implementación física del filtro pasabajos Bessel de orden 3 sobre protoboard.}
+	     \label{fig:protoboard}
+	 \end{figure}
+
+ \begin{figure}[htbp]
+	     \centering
+	     \begin{subfigure}[b]{0.48\textwidth}
+		         \includegraphics[width=\textwidth]{1kHz.jpeg}
+		         \caption{Frecuencia de corte ($f = 1\,\text{kHz}$): atenuación $-2{,}97\,\text{dB}$.}
+		     \end{subfigure}
+	     \hfill
+	     \begin{subfigure}[b]{0.48\textwidth}
+		         \includegraphics[width=\textwidth]{4kHz.jpeg}
+		         \caption{Banda de rechazo ($f = 4\,\text{kHz}$): atenuación $-26{,}95\,\text{dB}$.}
+		     \end{subfigure}
+	     \caption{Capturas del osciloscopio digital verificando amplitud y desfasaje temporal.}
+	     \label{fig:osciloscopio}
+	 \end{figure}
+
+\subsection{Contraste final: Python vs. LTspice vs. Laboratorio}
+En las frecuencias críticas de diseño, los resultados obtenidos en las tres instancias muestran una elevada consistencia tanto en magnitud como en comportamiento temporal:
+
+\begin{table}[htbp]
+	\centering
+	\caption{Comparación consolidada entre diseño teórico (Python), simulación (LTspice) y mediciones experimentales.}
+	\label{tab:contraste_final}
+	\renewcommand{\arraystretch}{1.25}
+	\resizebox{\textwidth}{!}{%
+		\begin{tabular}{@{}lcccc@{}}
+			\toprule
+			\rowcolor{headerbg}
+			\textbf{Métrica / Parámetro} & \textbf{Teoría (SciPy)} & \textbf{Comercial (E12)} & \textbf{LTspice (TL072)} & \textbf{Laboratorio} \\
+			\midrule
+			Ganancia en banda baja ($100\,\text{Hz}$)  & $-0{,}03\,\text{dB}$  & $-0{,}03\,\text{dB}$  & $-0{,}03\,\text{dB}$  & $+0{,}14\,\text{dB}$  \\
+			Atenuación en $f_c = 1\,\text{kHz}$       & $3{,}01\,\text{dB}$   & $3{,}16\,\text{dB}$   & $3{,}16\,\text{dB}$   & $2{,}97\,\text{dB}$   \\
+			Atenuación en $f_s = 4\,\text{kHz}$       & $27{,}85\,\text{dB}$  & $27{,}96\,\text{dB}$  & $27{,}96\,\text{dB}$  & $26{,}95\,\text{dB}$  \\
+			Atenuación en $10\,\text{kHz}$            & $51{,}23\,\text{dB}$  & $51{,}30\,\text{dB}$  & $51{,}30\,\text{dB}$  & $49{,}18\,\text{dB}$  \\
+			Desfasaje en $f_c = 1\,\text{kHz}$        & $-100{,}6^\circ$     & $-100{,}2^\circ$     & $-100{,}2^\circ$     & $-106{,}6^\circ$     \\
+			\bottomrule
+		\end{tabular}%
+	}
+\end{table}
+
+
+ \begin{figure}[htbp]
+	     \centering
+	     \includegraphics[width=0.92\textwidth]{contraste_python_ltspice_mediciones.png}
+	     \caption{Contraste global de magnitud y fase desenrollada: diseño teórico en Python, simulación en LTspice y puntos experimentales medidos en laboratorio.}
+	     \label{fig:contraste_final}
+	 \end{figure}
+
+\subsection{Discusión de discrepancias e incertidumbres experimentales}
+El filtro armado en protoboard cumple holgadamente con el criterio de atenuación de corte ($2{,}97\,\text{dB}$ medidos frente a $3{,}01\,\text{dB}$ ideales en $1\,\text{kHz}$) y supera el rechazo mínimo exigido de $24\,\text{dB}$ en $4\,\text{kHz}$ ($26{,}95\,\text{dB}$ medidos). Las diferencias observadas respecto del modelo ideal se explican por:
+\begin{itemize}
+	\item \textbf{Dispersión real de componentes pasivos:} Como se analizó en la Sección~\ref{sec:sensibilidades}, los capacitores reales ($C_1 = 21{,}4\,\text{nF}$ y $C_2 = 12{,}2\,\text{nF}$) y resistores ($R_1 = R_2 = 6{,}68\,\text{k}\Omega$) desplazaron ligeramente la frecuencia natural $\omega_0$ en $+2{,}36\,\%$ y redujeron $Q$ en $-2{,}18\,\%$, suavizando levemente la caída en $1\,\text{kHz}$.
+	\item \textbf{Relación señal--ruido y resolución temporal en banda de rechazo:} A partir de $4\,\text{kHz}$, la amplitud de salida cae por debajo de $31\,\text{mV}_{\text{rms}}$ ($2{,}42\,\text{mV}_{\text{rms}}$ en $10\,\text{kHz}$). En este régimen, el ruido de fondo captado por los cables de protoboard y la resolución vertical del osciloscopio introducen incertidumbre tanto en la lectura RMS como en la detección del cruce por cero (evidenciado en la dispersión puntual de fase en $4\,\text{kHz}$ y de magnitud en $1{,}5\,\text{kHz}$).
+	\item \textbf{Acoplamiento capacitivo parásito:} En $10\,\text{kHz}$ se midió una atenuación de $49{,}18\,\text{dB}$ frente a $51{,}30\,\text{dB}$ simulados ($\approx 2{,}1\,\text{dB}$ de diferencia), atribuible a capacidades parásitas entre pistas del protoboard que limitan el aislamiento en alta frecuencia.
+\end{itemize}
+
+
+% ==================================================================
+\section{Nivel II: análisis estadístico de tolerancias (Monte Carlo)}
+% ==================================================================
+
+Para evaluar la robustez del filtro implementado frente a las tolerancias de los componentes comerciales, se realizó un análisis de Monte Carlo en LTspice sobre el circuito completo, utilizando el macromodelo comercial del TL072. Los resultados se contrastaron con la predicción de primer orden obtenida a partir de las sensibilidades.
+
+\subsection{Metodología}
+
+\paragraph{Distribuciones de los componentes.} Se modeló cada resistencia y cada capacitor como una variable aleatoria \textbf{uniforme e independiente}, centrada en su valor nominal, con tolerancias de $\pm5\,\%$ para las resistencias y $\pm10\,\%$ para los capacitores, valores típicos de componentes de uso general. Las tolerancias se definieron como parámetros, lo que permite repetir el análisis cambiando una sola línea:
+
+\begin{lstlisting}[language={}]
+	.param tolR=0.05 tolC=0.10
+\end{lstlisting}
+
+\paragraph{Generación de muestras.} El valor de cada componente se reemplazó por la función \texttt{mc(valor, tol)} de LTspice, que devuelve en cada evaluación un número aleatorio con distribución uniforme en $[\text{valor}\,(1-\text{tol}),\ \text{valor}\,(1+\text{tol})]$. Por ejemplo, $R_1 = $ \texttt{\{mc(6.8k,tolR)\}} y $C_1 = $ \texttt{\{mc(22n,tolC)\}}. Cada componente invoca su propia función \texttt{mc}, de modo que las muestras son independientes entre sí. Para obtener 100 corridas se utilizó un barrido sobre un parámetro auxiliar:
+
+\begin{lstlisting}[language={}]
+	.step param run 1 100 1
+\end{lstlisting}
+
+En cada paso del barrido LTspice vuelve a evaluar todas las funciones \texttt{mc}, por lo que cada corrida simula un circuito con un juego de componentes distinto. Se verificó que las 100 corridas son \textbf{efectivamente distintas}: los 100 valores obtenidos de $f_0$ son diferentes entre sí, lo que descarta la repetición del circuito nominal.
+
+\paragraph{Parámetros medidos.} En cada corrida se ejecutó un análisis AC entre 10~Hz y 100~kHz y se extrajeron automáticamente los parámetros de interés mediante directivas \texttt{.meas}:
+
+\begin{lstlisting}[language={}]
+	.meas AC f0   WHEN re(V(vo1))=0 FALL=1
+	.meas AC Qsk  FIND mag(V(vo1)) AT f0
+	.meas AC fp1  WHEN mag(V(vout)/V(vo1))=0.7071 FALL=1
+	.meas AC f3dB WHEN mag(V(vout))=0.7071 FALL=1
+	.meas AC A1k  FIND mag(V(vout)) AT 1k
+	.meas AC A4k  FIND mag(V(vout)) AT 4k
+\end{lstlisting}
+
+La medición de $f_0$ y $Q$ de la etapa Sallen--Key se basa en una propiedad del pasabajos de segundo orden con ganancia unitaria en continua: en $\omega = \omega_0$ la transferencia vale $H(j\omega_0) = -jQ$, es decir, es imaginaria pura y su módulo es igual a $Q$. Por lo tanto, $f_0$ es la frecuencia donde se anula la parte real de $V_{o1}$, y $Q$ es el módulo de $V_{o1}$ en esa frecuencia. El polo de la etapa RC ($f_{p1}$) se mide como la frecuencia de $-3$~dB de la transferencia $V_{out}/V_{o1}$. Los resultados se exportaron desde el archivo \texttt{.log} de LTspice y se procesaron en Python (Notebook~03).
+
+\subsection{Resultados}
+
+La Figura~\ref{fig:mc_bode} muestra la respuesta en frecuencia de las 100 corridas. Las curvas coinciden en la banda de paso y en la zona de caída asintótica, y se dispersan en la región de transición, donde actúan $f_0$, $Q$ y $f_{p1}$.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{montecarlo_bode.png}
+	\caption{Respuesta en frecuencia de las 100 corridas de Monte Carlo ($R$: $\pm5\,\%$, $C$: $\pm10\,\%$). Línea continua: magnitud. Línea punteada: fase.}
+	\label{fig:mc_bode}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{monte_carlo_histogramas.png}
+	\caption{Distribución de los parámetros del filtro en las 100 corridas. En línea de trazos roja, el valor nominal; en negro, la media de la muestra; en verde, el límite $A_s = 24$~dB.}
+	\label{fig:mc_hist}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{Estadística de los parámetros del filtro (100 corridas, $R$: $\pm5\,\%$, $C$: $\pm10\,\%$).}
+	\label{tab:mc_estadistica}
+	\begin{tabular}{lcccc}
+		\toprule
+		Parámetro & Nominal & Media MC & $\sigma$/media [\%] & Rango [mín; máx] \\
+		\midrule
+		$f_0$ Sallen--Key [Hz]          & 1440,5 & 1445,0 & 4,48 & [1310; 1587] \\
+		$Q$ Sallen--Key                 & 0,677  & 0,682  & 4,25 & [0,616; 0,739] \\
+		$f_{p1}$ etapa RC [Hz]          & 1326,3 & 1325,0 & 6,27 & [1153; 1515] \\
+		$f_{-3\,\mathrm{dB}}$ total [Hz] & 977,8  & 984,0  & 5,85 & [854; 1128] \\
+		Atenuación en 4~kHz [dB]        & 27,9   & 27,9   & --   & [25,95; 30,40] \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Las medias muestrales coinciden con los valores nominales dentro del 0,7~\%, lo que indica que las tolerancias no introducen un sesgo apreciable. Las pequeñas diferencias entre la media y el nominal son compatibles con el tamaño de la muestra y con el efecto del modelo real del amplificador, ya que los valores nominales de la tabla corresponden a las fórmulas con AO ideal.
+
+\paragraph{Cumplimiento de la plantilla.} El \textbf{100~\% de las corridas satisface $A_s \ge 24$~dB} en 4~kHz: el peor caso presenta 25,95~dB, con un margen de casi 2~dB respecto del límite. La atenuación en el borde de paso no se evalúa como criterio de aceptación, ya que, por la normalización adoptada (excepción Bessel), el diseño nominal presenta 3~dB en 1~kHz. En cuanto a la frecuencia de corte, el 90~\% de las corridas presenta $f_{-3\,\mathrm{dB}}$ dentro de $1~\text{kHz} \pm 10\,\text{\%}$.
+
+\subsection{Comparación con la predicción lineal por sensibilidades}
+
+Para variaciones pequeñas e independientes, la dispersión relativa de un parámetro $y$ puede estimarse a primer orden a partir de las sensibilidades normalizadas:
+\begin{equation}
+	\left(\frac{\sigma_y}{y}\right)^2 \approx \sum_i \left(S_{x_i}^{y}\right)^2 \left(\frac{\sigma_{x_i}}{x_i}\right)^2 .
+	\label{eq:prop_lineal}
+\end{equation}
+Para una distribución uniforme de semiancho relativo $t$, el desvío relativo es $\sigma_x/x = t/\sqrt{3}$, de modo que $\sigma_R/R = 2{,}89\,\text{\%}$ y $\sigma_C/C = 5{,}77\,\text{\%}$. Las sensibilidades utilizadas se resumen en la Tabla~\ref{tab:mc_sens}: las de $f_0$, $Q$ y $f_{p1}$ son las expresiones simbólicas obtenidas con SymPy, evaluadas en los valores nominales, y la de $f_{-3\,\mathrm{dB}}$ se obtuvo por diferencias finitas de $\pm1\,\text{\%}$ sobre $H_c(s)$.
+
+\begin{table}[H]
+	\centering
+	\caption{Sensibilidades normalizadas evaluadas en los valores nominales.}
+	\label{tab:mc_sens}
+	\begin{tabular}{lcccccc}
+		\toprule
+		Parámetro & $R_1$ & $R_2$ & $C_1$ & $C_2$ & $R_3$ & $C_3$ \\
+		\midrule
+		$f_0$                 & $-0{,}5$   & $-0{,}5$   & $-0{,}5$  & $-0{,}5$   & 0 & 0 \\
+		$Q$                   & $\approx 0$ & $\approx 0$ & $+0{,}5$ & $-0{,}5$   & 0 & 0 \\
+		$f_{p1}$              & 0 & 0 & 0 & 0 & $-1$ & $-1$ \\
+		$f_{-3\,\mathrm{dB}}$ & $-0{,}265$ & $-0{,}265$ & $+0{,}265$ & $-0{,}783$ & $-0{,}472$ & $-0{,}472$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\begin{table}[H]
+	\centering
+	\caption{Dispersión relativa: Monte Carlo frente a la predicción lineal de la ecuación~(\ref{eq:prop_lineal}).}
+	\label{tab:mc_vs_lineal}
+	\begin{tabular}{lccc}
+		\toprule
+		Parámetro & $\sigma/y$ Monte Carlo [\%] & $\sigma/y$ predicción lineal [\%] & Diferencia [p.p.] \\
+		\midrule
+		$f_0$                 & 4,48 & 4,56 & 0,08 \\
+		$Q$                   & 4,25 & 4,08 & 0,17 \\
+		$f_{p1}$              & 6,27 & 6,45 & 0,18 \\
+		$f_{-3\,\mathrm{dB}}$ & 5,85 & 5,76 & 0,09 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+La predicción lineal reproduce la dispersión obtenida por Monte Carlo con diferencias inferiores a 0,2 puntos porcentuales en todos los parámetros. Estas diferencias son del orden de la incertidumbre estadística propia de una muestra de 100 corridas: el desvío estándar estimado con $N=100$ tiene un error relativo aproximado de $1/\sqrt{2N} \approx 7\,\text{\%}$, es decir, unos 0,3~p.p. para dispersiones del orden del 4--6~\text{\%}.
+
+\paragraph{Validez de la linealización.} La aproximación de primer orden resulta adecuada porque las tolerancias son pequeñas y los parámetros dependen de los componentes a través de productos, cocientes y raíces, funciones suaves cuya expansión de primer orden es precisa para variaciones de pocos por ciento. La linealización dejaría de ser válida: (i) con tolerancias grandes, donde los términos de segundo orden y las correlaciones introducidas por las raíces y los cocientes dejan de ser despreciables; (ii) en diseños de $Q$ elevado con realimentación positiva ($K>1$), donde $Q$ depende de un término $(1-K)$ que puede acercarse a cero y volverse fuertemente no lineal; y (iii) en parámetros que no son funciones derivables, como el porcentaje de cumplimiento de la plantilla, que solo puede estimarse correctamente mediante simulación estadística.
+
+\subsection{Conclusiones del análisis de tolerancias}
+
+\begin{itemize}
+	\item El filtro es \textbf{robusto} frente a tolerancias comerciales de uso general: con $R$ al $\pm5\,\%$ y $C$ al $\pm10\,\%$, todas las corridas cumplen la atenuación mínima en la banda de rechazo.
+	\item El factor de calidad de la etapa Sallen--Key es \textbf{insensible a las resistencias} ($S^Q_{R_1} \approx S^Q_{R_2} \approx 0$). Es una propiedad del diseño de ganancia unitaria con $R_1 = R_2$, y la dispersión de $Q$ proviene exclusivamente de los capacitores ($S^Q_{C} = \pm\tfrac12$).
+	\item El parámetro más disperso es el polo de la etapa RC ($\sigma = 6{,}3\,\%$), ya que su sensibilidad respecto de $R_3$ y $C_3$ es unitaria.
+	\item En todos los parámetros, \textbf{la tolerancia de los capacitores domina la dispersión}, al ser el doble que la de las resistencias. La mejora más efectiva es emplear capacitores de mejor tolerancia (por ejemplo, film o C0G al $\pm5\,\%$ o $\pm2\,\%$).
+	\item La predicción lineal por sensibilidades coincide con el Monte Carlo dentro de la incertidumbre estadística, lo que valida tanto las expresiones de sensibilidad obtenidas con SymPy como el procedimiento de simulación.
+\end{itemize}
+
+\subsection{Repetición con tolerancias menores}
+
+Se repitió el análisis con componentes de mejor tolerancia: resistencias de película metálica al $\pm1\,\%$ y capacitores al $\pm5\,\%$ (\texttt{.param tolR=0.01 tolC=0.05}), manteniendo los mismos valores nominales y las mismas 100 corridas.
+
+Cabe señalar que LTspice emplea la misma secuencia de números pseudoaleatorios en cada simulación, y que la función \texttt{mc} escala esa secuencia con la tolerancia indicada. En consecuencia, la corrida $k$ de ambos análisis corresponde a las mismas desviaciones relativas de los componentes, escaladas por la tolerancia (la correlación entre los valores de $f_0$ de ambos casos es de 0,96). Se trata de un diseño \emph{apareado}: la diferencia entre ambos casos se debe exclusivamente a la tolerancia, y no a la variabilidad del muestreo.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{montecarlo_bode_tol1_5.png}
+	\caption{Respuesta en frecuencia de las 100 corridas de Monte Carlo con $R$: $\pm1\,\%$ y $C$: $\pm5\,\%$. Comparar con la Figura~\ref{fig:mc_bode}.}
+	\label{fig:mc_bode_tol}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=\textwidth]{monte_carlo_comparacion_tolerancias.png}
+	\caption{Distribución de los parámetros del filtro para ambos juegos de tolerancias (100 corridas cada uno).}
+	\label{fig:mc_comp}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{Dispersión relativa ($\sigma/\bar y$) para ambos juegos de tolerancias: Monte Carlo frente a predicción lineal.}
+	\label{tab:mc_tolerancias}
+	\begin{tabular}{lcccc}
+		\toprule
+		& \multicolumn{2}{c}{$R$ $\pm5\,\%$, $C$ $\pm10\,\%$} & \multicolumn{2}{c}{$R$ $\pm1\,\%$, $C$ $\pm5\,\%$} \\
+		\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+		Parámetro & MC [\%] & Lineal [\%] & MC [\%] & Lineal [\%] \\
+		\midrule
+		$f_0$ Sallen--Key     & 4,48 & 4,56 & 2,04 & 2,08 \\
+		$Q$ Sallen--Key       & 4,25 & 4,08 & 2,12 & 2,04 \\
+		$f_{p1}$ etapa RC     & 6,27 & 6,45 & 2,81 & 2,94 \\
+		$f_{-3\,\mathrm{dB}}$ total & 5,85 & 5,76 & 2,83 & 2,77 \\
+		\midrule
+		Cumplen $A_s \ge 24$~dB [\%]                       & \multicolumn{2}{c}{100 (peor caso: 25,95~dB)} & \multicolumn{2}{c}{100 (peor caso: 27,10~dB)} \\
+		$f_{-3\,\mathrm{dB}}$ en $1~\text{kHz}\pm10\,\%$ [\%] & \multicolumn{2}{c}{90} & \multicolumn{2}{c}{100} \\
+		$f_{-3\,\mathrm{dB}}$ en $1~\text{kHz}\pm5\,\%$ [\%]  & \multicolumn{2}{c}{64} & \multicolumn{2}{c}{84} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Con las tolerancias reducidas, la dispersión de todos los parámetros disminuye aproximadamente a la mitad. Esto es consistente con la predicción lineal: como la dispersión está dominada por los capacitores, cuya tolerancia se redujo a la mitad ($10\,\% \to 5\,\%$), y la sensibilidad no depende de la tolerancia, la desviación resultante escala en la misma proporción. La reducción de la tolerancia de las resistencias ($5\,\% \to 1\,\%$) tiene un efecto secundario: en $Q$ es nulo, ya que $S^Q_{R_1} \approx S^Q_{R_2} \approx 0$. La concordancia entre Monte Carlo y predicción lineal se mantiene, e incluso mejora, con tolerancias menores (diferencias inferiores a 0,13~p.p.), como es esperable para una aproximación de primer orden.
+
+En términos de cumplimiento, ambos juegos de tolerancias satisfacen la atenuación mínima en la banda de rechazo en el 100~\% de los casos; con las tolerancias reducidas, el peor caso mejora de 25,95~dB a 27,10~dB. La mejora más notoria se observa en la ubicación de la frecuencia de corte: la proporción de circuitos con $f_{-3\,\mathrm{dB}}$ dentro de $1~\text{kHz}\pm5\,\%$ aumenta del 64~\% al 84~\%.
+
+\paragraph{Conclusión.} Para este diseño, los componentes de uso general ($R$ al $\pm5\,\%$ y $C$ al $\pm10\,\%$) son suficientes para garantizar el cumplimiento de la plantilla de rechazo. Si se requiere además una frecuencia de corte precisa, la mejora más efectiva es reducir la tolerancia de los \emph{capacitores}, ya que dominan la dispersión de todos los parámetros. Reducir solo la tolerancia de las resistencias tiene un impacto menor.
+
+
+% ==================================================================
+\section{Nivel III: ecualizador de retardo de grupo}
+% ==================================================================
+
+\subsection{Objetivo}
+
+Aunque el filtro Bessel tiene retardo de grupo casi plano, con los valores comerciales este varía entre 259,7~µs y 283,2~µs en la banda de 0 a 1~kHz, es decir, un \textbf{8,42~\%} respecto de su valor medio. El objetivo del Nivel~III es agregar en cascada un \textbf{ecualizador de fase} (filtro pasatodo) que no modifique la magnitud pero compense esa caída del retardo, de modo que el retardo total sea lo más constante posible en la banda útil.
+
+Se usó una sección pasatodo de \textbf{segundo orden}:
+\begin{equation}
+	H_{ap}(s) = K\,\frac{s^2 - \dfrac{\omega_0}{Q}s + \omega_0^2}{s^2 + \dfrac{\omega_0}{Q}s + \omega_0^2}, \qquad |H_{ap}(j\omega)| = K\ \ \forall\,\omega .
+\end{equation}
+Sus ceros son la imagen especular de sus polos respecto del eje $j\omega$, por lo que la magnitud es constante y solo se modifica la fase. Se descartó una sección pasatodo de primer orden porque su retardo es monótonamente decreciente con la frecuencia, igual que el del filtro, de modo que acentuaría la caída en lugar de compensarla. La sección de segundo orden, en cambio, tiene un retardo que crece hasta un máximo cerca de $\omega_0$ y puede compensar la caída del filtro.
+
+\subsection{Diseño por optimización}
+
+Los parámetros $f_0$ y $Q$ del ecualizador se obtuvieron minimizando en Python (\texttt{scipy.\allowbreak optimize.\allowbreak minimize}, método de Powell) la función objetivo
+\begin{equation}
+	J(f_0, Q) = \frac{\tau_{\max} - \tau_{\min}}{\bar\tau}\bigg|_{0 \le f \le 1\,\mathrm{kHz}},
+	\qquad \tau = \tau_{\text{filtro}} + \tau_{\text{ecualizador}},
+\end{equation}
+donde $\tau_{\text{filtro}}$ se calcula con los componentes comerciales. Para elegir el $Q$ se repitió la optimización limitando su valor máximo (Tabla~\ref{tab:opt}).
+
+\begin{table}[H]
+	\centering
+	\caption{Resultado de la optimización para distintos límites de $Q$.}
+	\label{tab:opt}
+	\begin{tabular}{ccccc}
+		\toprule
+		$Q$ máximo permitido & $f_0$ óptimo [Hz] & $Q$ óptimo & Variación de $\tau$ [\%] & $\bar\tau$ [µs] \\
+		\midrule
+		1   & 3031,4 & 0,950  & 1,42 & 396,6 \\
+		1,5 & 3000,8 & 1,425  & 1,41 & 360,2 \\
+		2   & 2959,0 & 1,559  & 1,40 & 354,8 \\
+		50  & 1491,1 & 32,935 & 0,42 & 290,1 \\
+		\midrule
+		\multicolumn{3}{l}{Filtro sin ecualizar} & 8,42 & 278,4 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Aumentar el $Q$ máximo de 1 a 2 prácticamente no mejora el resultado (1,42~\% frente a 1,40~\%). La optimización sin límite alcanza 0,42~\%, pero con $Q \approx 33$: una sección así sería extremadamente sensible a las tolerancias e imposible de ajustar en la práctica. Se adoptó entonces el \textbf{diseño con $Q \le 1$: $f_0 = 3031{,}4$~Hz y $Q = 0{,}950$}, que reduce la variación del retardo de 8,42~\% a 1,42~\% (casi seis veces) a costa de agregar unos 118~µs de retardo medio, irrelevante para una señal que solo debe llegar sin distorsión (Figura~\ref{fig:n3_obj}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.85\textwidth]{nivel3_retardo_objetivo.png}
+	\caption{Retardo de grupo del filtro, del ecualizador y de la cascada. La zona sombreada es la banda útil (0--1~kHz).}
+	\label{fig:n3_obj}
+\end{figure}
+
+\subsection{Circuito y transferencia}
+
+Se usó el ecualizador de retardo de un solo AO presentado por Daryanani (sec.~9.3): una red pasabanda de realimentación múltiple ($R_4$, $R_5$, $C_4$, $C_5$) en la que la entrada también se aplica a la entrada no inversora a través del divisor $R_6$--$R_7$ (Figura~\ref{fig:ecualizador}). Frente a la alternativa de un pasabanda MFB seguido de un sumador (dos AO), requiere un solo AO y menos componentes; frente a topologías tipo doble T, trabaja con $Q$ bajo y pocas sensibilidades altas.
+
+\begin{figure}[H]
+	\centering
+	\begin{circuitikz}[scale=0.92, transform shape]
+		\draw (0,0) node[left]{$V_o$} to[short,o-] (0.4,0) coordinate(IN) to[R,l=$R_4$] (2.6,0) coordinate(Bn);
+		\draw (Bn) to[C,l=$C_5$] (4.6,0) coordinate(Nn);
+		\node[op amp, anchor=-] (U3) at (5.4,0) {};
+		\node at (U3.center) {\scriptsize AO3};
+		\draw (Nn) -- (U3.-);
+		\draw (Nn) -- (4.6,1.6) to[R,l=$R_5$] (U3.out |- {0,1.6}) -- (U3.out);
+		\draw (Bn) -- (2.6,2.8) to[C,l=$C_4$] (U3.out |- {0,2.8}) -- (U3.out |- {0,1.6});
+		\draw (IN) -- (0.4,-2.2) to[R,l=$R_6$] (3.8,-2.2) coordinate(P) to[R,l=$R_7$] (3.8,-4.2) node[ground]{};
+		\draw (P) -| (U3.+);
+		\draw (U3.out) to[short,-o] ++(0.8,0) node[right]{$V_{eq}$};
+		\node[below] at (Bn) {\small N};
+	\end{circuitikz}
+	\caption{Ecualizador de retardo de un AO (Daryanani, sec.~9.3) conectado a la salida $V_o$ del filtro.}
+	\label{fig:ecualizador}
+\end{figure}
+
+Con el AO ideal, la tensión en la entrada inversora es $V_- = V_+ = K_2V_o$, con $K_2 = R_7/(R_6+R_7)$. Las ecuaciones nodales son:
+\begin{align}
+	\text{Nodo N:}\quad & \frac{V_o - V_N}{R_4} = (V_N - V_{eq})\,sC_4 + (V_N - V_-)\,sC_5 \\
+	\text{Entrada inversora:}\quad & (V_N - V_-)\,sC_5 = \frac{V_- - V_{eq}}{R_5}
+\end{align}
+Resolviéndolas con SymPy y tomando $C_4 = C_5 = C$:
+\begin{equation}
+	\omega_0 = \frac{1}{C\sqrt{R_4R_5}}, \qquad Q = \frac{1}{2}\sqrt{\frac{R_5}{R_4}} .
+\end{equation}
+La transferencia es pasatodo cuando el divisor cumple $R_6 = 4R_4R_7/R_5$, es decir, $K_2 = Q^2/(1+Q^2)$. En ese caso:
+\begin{equation}
+	H_{eq}(s) = \frac{R_5}{4R_4 + R_5}\cdot\frac{C^2R_4R_5\,s^2 - 2CR_4\,s + 1}{C^2R_4R_5\,s^2 + 2CR_4\,s + 1} .
+\end{equation}
+SymPy verificó que $H_{eq}(s)\,H_{eq}(-s) = K_2^2$, condición equivalente a que $|H_{eq}(j\omega)|$ sea constante. La ganancia del pasatodo es $K_2 = Q^2/(1+Q^2) \approx 0{,}47$ ($-6{,}4$~dB): este ecualizador atenúa la señal, lo que debe tenerse en cuenta en la medición.
+
+\subsection{Cálculo de componentes}
+
+Los componentes se obtienen a partir de las expresiones de $\omega_0$, $Q$ y de la condición de pasatodo, con los valores de diseño $f_0 = 3031{,}4$~Hz y $Q = 0{,}950$:
+\begin{equation}
+	\omega_0 = \frac{1}{C\sqrt{R_4R_5}}, \qquad Q = \frac{1}{2}\sqrt{\frac{R_5}{R_4}}, \qquad R_6 = \frac{4R_4R_7}{R_5} .
+\end{equation}
+
+\paragraph{Paso 1: elección del capacitor.} Como los capacitores comerciales tienen menos valores disponibles que las resistencias, se fija primero $C_4 = C_5 = C = 10$~nF, de modo que las resistencias resulten entre 1~k$\Omega$ y 100~k$\Omega$.
+
+\paragraph{Paso 2: relación entre $R_5$ y $R_4$.} Despejando de la expresión de $Q$:
+\begin{equation}
+	R_5 = 4Q^2\,R_4 = 4\cdot(0{,}95)^2\,R_4 = 3{,}61\,R_4 .
+\end{equation}
+
+\paragraph{Paso 3: cálculo de $R_4$ y $R_5$.} Reemplazando en $\omega_0$ se tiene $\sqrt{R_4R_5} = 2Q\,R_4$, de donde
+\begin{equation}
+	R_4 = \frac{1}{4\pi\,Q\,f_0\,C} = \frac{1}{4\pi\cdot0{,}95\cdot3031{,}4~\text{Hz}\cdot10~\text{nF}} = 2763~\Omega,
+	\qquad R_5 = 3{,}61\,R_4 = 9975~\Omega .
+\end{equation}
+
+\paragraph{Paso 4: divisor de entrada.} Se elige $R_7 = 10$~k$\Omega$. Como $R_5 = 4Q^2R_4$, la condición de pasatodo se simplifica a
+\begin{equation}
+	R_6 = \frac{4R_4R_7}{R_5} = \frac{R_7}{Q^2} = \frac{10~\text{k}\Omega}{0{,}9025} = 11{,}08~\text{k}\Omega .
+\end{equation}
+
+\paragraph{Paso 5: valores comerciales y recálculo.} Los valores se redondearon a la serie normalizada E24: $R_4 = 2{,}7$~k$\Omega$, $R_5 = 10$~k$\Omega$, $R_6 = 11$~k$\Omega$, $R_7 = 10$~k$\Omega$. Con ellos:
+\begin{equation}
+	f_0 = \frac{1}{2\pi C\sqrt{R_4R_5}} = 3062{,}9~\text{Hz}\ (+1{,}0~\%), \qquad
+	Q = \frac12\sqrt{\frac{R_5}{R_4}} = 0{,}962\ (+1{,}3~\%), \qquad
+	K_2 = \frac{R_7}{R_6+R_7} = 0{,}476\ (-6{,}44~\text{dB}) .
+\end{equation}
+
+En la Tabla~\ref{tab:eq_comp} se comparan los valores ideales con las series E24 y E96.
+
+\begin{table}[H]
+	\centering
+	\caption{Ecualizador con valores ideales y comerciales ($C_4 = C_5 = 10$~nF).}
+	\label{tab:eq_comp}
+	\small
+	\begin{tabular}{lcccccc}
+		\toprule
+		Serie & \makecell{$R_4$ / $R_5$ / $R_6$ / $R_7$\\{}[k$\Omega$]} & $f_0$ [Hz] & $Q$ & \makecell{Ganancia\\{}[dB]} & \makecell{Rizado\\$|H_{eq}|$ [dB]} & \makecell{Variación\\$\tau$ total [\%]} \\
+		\midrule
+		Ideal & 2,763 / 9,975 / 11,08 / 10 & 3031,4 & 0,950 & $-6{,}48$ & 0,000 & 1,42 \\
+		\textbf{E24 (adoptada)} & \textbf{2,7 / 10 / 11 / 10} & \textbf{3062,9} & \textbf{0,962} & $\mathbf{-6{,}44}$ & \textbf{0,316} & \textbf{1,53} \\
+		E96 & 2,74 / 10,0 / 11,0 / 10,0 & 3040,5 & 0,955 & $-6{,}44$ & 0,063 & 1,44 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+Se adoptaron los valores de la serie \textbf{E24}, por ser los de más fácil obtención. La mayor diferencia respecto del diseño ideal está en $R_4$ ($-2{,}3$~\%), lo que desplaza $f_0$ un 1~\% y $Q$ un 1,3~\%. Aun así, el retardo total queda entre 392,4 y 398,4~µs en la banda útil, con una variación de \textbf{1,53~\%} frente a 1,42~\% del diseño ideal y 8,42~\% del filtro sin ecualizar. El rizado de magnitud del ecualizador es de 0,316~dB. Con la serie E96 ($R_4 = 2{,}74$~k$\Omega$) la mejora sería marginal (1,44~\%), por lo que no se justifica. Como AO3 se usa la mitad de un TL072 adicional; con un TL074 (cuádruple), los tres AO entran en un solo integrado.
+
+\subsection{Implementación física y verificación experimental}
+
+Para validar experimentalmente el diseño del Nivel~III, se construyó el ecualizador sobre protoboard empleando un segundo circuito integrado \texttt{TL072CP} alimentado con fuente simétrica ($\pm 12\,\text{V}$), dos capacitores cerámicos de $10\,\text{nF}$ y las resistencias adoptadas de la serie E24 ($R_4 = 2{,}7\,\text{k}\Omega$, $R_5 = 10\,\text{k}\Omega$, $R_6 = 11\,\text{k}\Omega$ y $R_7 = 10\,\text{k}\Omega$). La entrada de la etapa pasatodo se conectó directamente a la salida $V_o$ del filtro pasabajos Bessel de orden~3 (Figura~\ref{fig:proto_eq}).
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.68\textwidth]{imagenes trabajo/protoboard_ecualizador.jpeg}
+	\caption{Montaje físico en protoboard del ecualizador de retardo pasatodo de segundo orden con circuito integrado \texttt{TL072CP}.}
+	\label{fig:proto_eq}
+\end{figure}
+
+Con el fin de verificar tanto la transferencia propia del ecualizador como el comportamiento de la cascada completa en el borde de la banda útil ($f \approx 1\,\text{kHz}$), se realizaron dos ensayos con el osciloscopio digital excitando el sistema con una señal senoidal de $f = 999{,}92\,\text{Hz}$ (Figura~\ref{fig:osc_nivel3}):
+
+\begin{enumerate}
+	\item \textbf{Caracterización aislada del ecualizador ($V_o$ vs.\ $V_{\text{eq}}$, Figura~\ref{fig:osc_n3_etapa}):} se midieron simultáneamente la salida del filtro Bessel (CH2, escala $500\,\text{mV/div}$) y la salida del ecualizador (CH1, escala $200\,\text{mV/div}$). Se observa una amplitud pico de $\approx 690\,\text{mV}_p$ en $V_o$ y de $\approx 330\,\text{mV}_p$ en $V_{\text{eq}}$, lo que arroja una ganancia experimental de $0{,}478\,\text{V/V}$ ($-6{,}41\,\text{dB}$). Mediante los cursores verticales se registró un desplazamiento temporal entre cruces por cero de $\Delta t_{\text{eq}} = 84{,}0\,\mu\text{s}$ ($\phi_{\text{eq}} = -30{,}2^\circ$).
+	
+	\item \textbf{Caracterización de la cascada completa ($V_{\text{in}}$ vs.\ $V_{\text{eq}}$, Figura~\ref{fig:osc_n3_total}):} comparando la señal de entrada al sistema (CH2, escala $500\,\text{mV/div}$, amplitud $\approx 700\,\text{mV}_p$) contra la salida final ecualizada (CH1, escala $200\,\text{mV/div}$, amplitud $\approx 230\,\text{mV}_p$), se obtiene una ganancia global de $0{,}329\,\text{V/V}$ ($-9{,}67\,\text{dB}$) y un retardo de fase total de $\Delta t_{\text{total}} = 360{,}0\,\mu\text{s}$ ($\phi_{\text{total}} = -129{,}6^\circ$).
+\end{enumerate}
+
+\begin{figure}[H]
+	\centering
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{imagenes trabajo/voutFiltro_VoutNivel3.jpeg}
+		\caption{Etapa aislada ($V_o$ en CH2 vs.\ $V_{\text{eq}}$ en CH1) a $1\,\text{kHz}$: relación de amplitudes $-6{,}41\,\text{dB}$ y $\Delta t_{\text{eq}} = 84{,}0\,\mu\text{s}$.}
+		\label{fig:osc_n3_etapa}
+	\end{subfigure}
+	\hfill
+	\begin{subfigure}[b]{0.48\textwidth}
+		\centering
+		\includegraphics[width=\textwidth]{imagenes trabajo/vin_vout_total_conNivel3.jpeg}
+		\caption{Cascada completa ($V_{\text{in}}$ en CH2 vs.\ $V_{\text{eq}}$ en CH1) a $1\,\text{kHz}$: atenuación total $-9{,}67\,\text{dB}$ y $\Delta t_{\text{total}} = 360{,}0\,\mu\text{s}$.}
+		\label{fig:osc_n3_total}
+	\end{subfigure}
+	\caption{Capturas del osciloscopio digital verificando la ganancia y el retardo introducidos por el ecualizador pasatodo en $f = 999{,}92\,\text{Hz}$.}
+	\label{fig:osc_nivel3}
+\end{figure}
+
+\begin{table}[H]
+	\centering
+	\caption{Contraste entre modelo teórico/simulado (E12 + E24) y medición experimental en $f \approx 1\,\text{kHz}$.}
+	\label{tab:contraste_nivel3}
+	\renewcommand{\arraystretch}{1.25}
+	\small
+	\begin{tabular}{@{}lccc@{}}
+		\toprule
+		\rowcolor{headerbg}
+		\textbf{Métrica en $f = 1\,\text{kHz}$} & \textbf{Teoría / Simulación} & \textbf{Laboratorio} & \textbf{Diferencia} \\
+		\midrule
+		Ganancia del ecualizador $|H_{\text{eq}}|$ & $-6{,}40\,\text{dB}$ ($0{,}478\,\text{V/V}$) & $-6{,}41\,\text{dB}$ ($0{,}478\,\text{V/V}$) & $-0{,}01\,\text{dB}$ \\
+		Ganancia cascada total $|H_{\text{total}}|$ & $-9{,}56\,\text{dB}$ ($0{,}333\,\text{V/V}$) & $-9{,}67\,\text{dB}$ ($0{,}329\,\text{V/V}$) & $-0{,}11\,\text{dB}$ \\
+		Retardo de fase del ecualizador $\Delta t_{\text{eq}}$ & $117{,}5\,\mu\text{s}$ ($-42{,}3^\circ$) & $84{,}0\,\mu\text{s}$ ($-30{,}2^\circ$) & $-33{,}5\,\mu\text{s}$ \\
+		Retardo de fase total $\Delta t_{\text{total}}$ & $395{,}8\,\mu\text{s}$ ($-142{,}5^\circ$) & $360{,}0\,\mu\text{s}$ ($-129{,}6^\circ$) & $-35{,}8\,\mu\text{s}$ \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\paragraph{Validación respecto del modelo teórico y simulado.}
+Los resultados resumidos en el Cuadro~\ref{tab:contraste_nivel3} confirman el correcto funcionamiento del ecualizador físico por tres motivos principales:
+\begin{itemize}
+	\item \textbf{Exactitud en la ganancia pasatodo:} la atenuación medida en la etapa aislada ($-6{,}41\,\text{dB}$) coincide prácticamente a la centésima de decibel con el valor teórico fijado por el divisor resistivo $K_2 = R_7/(R_6+R_7) = -6{,}40\,\text{dB}$ (y $-6{,}44\,\text{dB}$ en la banda baja), demostrando que las relaciones de impedancias cumplen la condición de equilibrio pasatodo sin distorsionar la forma de onda senoidal.
+	\item \textbf{Ausencia de efecto de carga en la cascada:} la ganancia total medida ($-9{,}67\,\text{dB}$) corresponde exactamente a la suma en decibeles de la atenuación del filtro Bessel en $1\,\text{kHz}$ ($-3{,}16\,\text{dB}$) más la del ecualizador ($-6{,}40\,\text{dB}$), comprobando que la baja impedancia de salida del seguidor de tensión de la Etapa~2 desacopla eficazmente ambas secciones.
+	\item \textbf{Incremento efectivo del retardo:} respecto de los $296\,\mu\text{s}$ medidos sobre el filtro sin ecualizar a $1\,\text{kHz}$ (Tabla~\ref{tab:mediciones_lab}), la incorporación del ecualizador eleva el retardo total a $360{,}0\,\mu\text{s}$, aportando el atraso de fase adicional requerido para compensar la caída del retardo de grupo hacia el borde de corte. Las diferencias de $\approx 34\,\mu\text{s}$ ($\approx 12^\circ$) respecto de los valores nominales de fase se explican por la dispersión real de los capacitores cerámicos de $10\,\text{nF}$ ($\pm 10\,\%$) y por la resolución visual al posicionar los cursores verticales sobre el cruce por cero de señales atenuadas.
+\end{itemize}
+
+% ==================================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\begin{enumerate}[label={[\arabic*]}]
+	\item G. Daryanani, \emph{Principles of Active Network Synthesis and Design}, John Wiley \& Sons, 1976.
+	\item P. Virtanen \emph{et al.}, ``SciPy 1.0: Fundamental Algorithms for Scientific Computing in Python'', \emph{Nature Methods}, vol.~17, pp.~261--272, 2020.
+	\item SciPy, documentación del módulo \texttt{scipy.signal}: \url{https://docs.scipy.org/doc/scipy/reference/signal.html}
+	\item Cátedra de Síntesis de Redes Activas, \emph{Guía del Trabajo Práctico Integrador: Diseño, simulación e implementación de filtros analógicos activos}, versión~1.1, 2026.
+	\item GitHub: https://github.com/AndAir97Facu/TP-Filtros-Grupo4
+\end{enumerate}
+
+

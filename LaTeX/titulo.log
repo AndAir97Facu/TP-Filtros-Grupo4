@@ -1,0 +1,767 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025/Debian) (preloaded format=pdflatex 2026.11.30)  1 DEC 2026 20:33
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**titulo.tex
+(./titulo.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+
+! LaTeX Error: Environment titlepage undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.1 \begin{titlepage}
+                     
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+! LaTeX Error: Environment tikzpicture undefined.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.5 	\begin{tikzpicture}
+                        [remember picture,overlay]
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.5 	\begin{tikzpicture}[
+                         remember picture,overlay]
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no b in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no v in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no y in font nullfont!
+Missing character: There is no ] in font nullfont!
+! Undefined control sequence.
+l.6 		\node
+           [opacity=0.2,anchor=center] at (current page.center)
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no y in font nullfont!
+Missing character: There is no = in font nullfont!
+Missing character: There is no 0 in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no 2 in font nullfont!
+Missing character: There is no , in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no = in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no ] in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no ( in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no p in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no . in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no ) in font nullfont!
+! Undefined control sequence.
+l.7 		{\includegraphics
+                       [width=1\paperwidth]{imagenes caratula/decoracion_b.p...
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no w in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no = in font nullfont!
+Missing character: There is no 1 in font nullfont!
+! Missing number, treated as zero.
+<to be read again> 
+                   ]
+l.7 		{\includegraphics[width=1\paperwidth]
+                                           {imagenes caratula/decoracion_b.p...
+A number should have been here; I inserted `0'.
+(If you can't figure out why I needed to see a number,
+look up `weird error' in the index to The TeXbook.)
+
+! Illegal unit of measure (pt inserted).
+<to be read again> 
+                   ]
+l.7 		{\includegraphics[width=1\paperwidth]
+                                           {imagenes caratula/decoracion_b.p...
+Dimensions can be in units of em, ex, in, pt, pc,
+cm, mm, dd, cc, nd, nc, bp, or sp; but yours is a new one!
+I'll assume that you meant to say pt, for printer's points.
+To recover gracefully from this error, it's best to
+delete the erroneous units; e.g., type `2' to delete
+two letters. (See Chapter 27 of The TeXbook.)
+
+Missing character: There is no ] in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no / in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no o in font nullfont!
+Missing character: There is no n in font nullfont!
+! Missing $ inserted.
+<inserted text> 
+                $
+l.7 ...1\paperwidth]{imagenes caratula/decoracion_
+                                                  b.png}};
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 7.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 7.
+! Extra }, or forgotten $.
+l.7 ...rwidth]{imagenes caratula/decoracion_b.png}
+                                                  };
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+! Extra }, or forgotten $.
+l.7 ...width]{imagenes caratula/decoracion_b.png}}
+                                                  ;
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+
+! LaTeX Error: \begin{document} ended by \end{tikzpicture}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.8 	\end{tikzpicture}
+                      
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Missing $ inserted.
+<inserted text> 
+                $
+l.8 	\end{tikzpicture}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+! Missing } inserted.
+<inserted text> 
+                }
+l.8 	\end{tikzpicture}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+! Missing } inserted.
+<inserted text> 
+                }
+l.8 	\end{tikzpicture}
+                      
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+! Undefined control sequence.
+l.10 	\includegraphics
+                      [width=15cm]{imagenes caratula/unc_logo2.png}
+The control sequence at the end of the top line
+of your error message was never \def'ed. If you have
+misspelled it (e.g., `\hobx'), type `I' and the correct
+spelling (e.g., `I\hbox'). Otherwise just continue,
+and I'll forget about whatever was undefined.
+
+Missing character: There is no [ in font nullfont!
+Missing character: There is no w in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no d in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no h in font nullfont!
+Missing character: There is no = in font nullfont!
+Missing character: There is no 1 in font nullfont!
+Missing character: There is no 5 in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no ] in font nullfont!
+Missing character: There is no i in font nullfont!
+Missing character: There is no m in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no g in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no e in font nullfont!
+Missing character: There is no s in font nullfont!
+Missing character: There is no c in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no r in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no t in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no l in font nullfont!
+Missing character: There is no a in font nullfont!
+Missing character: There is no / in font nullfont!
+Missing character: There is no u in font nullfont!
+Missing character: There is no n in font nullfont!
+Missing character: There is no c in font nullfont!
+! Missing $ inserted.
+<inserted text> 
+                $
+l.10 ...raphics[width=15cm]{imagenes caratula/unc_
+                                                  logo2.png}
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+! Extra }, or forgotten $.
+l.10 ...dth=15cm]{imagenes caratula/unc_logo2.png}
+                                                  
+I've deleted a group-closing symbol because it seems to be
+spurious, as in `$x}$'. But perhaps the } is legitimate and
+you forgot something else, as in `\hbox{$x}'. In such cases
+the way to recover is to insert both the forgotten and the
+deleted material, e.g., by typing `I$}'.
+
+! Missing $ inserted.
+<inserted text> 
+                $
+l.11 	
+      
+I've inserted a begin-math/end-math symbol since I think
+you left one out. Proceed, with fingers crossed.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 5--11
+[]
+ []
+
+
+Overfull \hbox (25.7343pt too wide) in paragraph at lines 5--11
+[]\OML/cmm/m/it/10 :png\OT1/cmr/m/n/10 ;$
+ []
+
+
+Overfull \hbox (41.83224pt too wide) in paragraph at lines 5--11
+[]\OML/cmm/m/it/10 ogo\OT1/cmr/m/n/10 2\OML/cmm/m/it/10 :png$ 
+ []
+
+
+! LaTeX Error: Missing \begin{document}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.12 	\begin{center}
+                    
+You're in trouble here.  Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+Overfull \hbox (20.0pt too wide) in paragraph at lines 12--12
+[] 
+ []
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <24> not available
+(Font)              size <24.88> substituted on input line 17.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <24> not available
+(Font)              size <24.88> substituted on input line 18.
+
+
+Overfull \hbox (146.55592pt too wide) in paragraph at lines 18--18
+ \OT1/cmr/bx/n/24.88 Universidad 
+ []
+
+
+Overfull \hbox (44.82147pt too wide) in paragraph at lines 18--18
+ \OT1/cmr/bx/n/24.88 Na- 
+ []
+
+
+Overfull \hbox (71.14124pt too wide) in paragraph at lines 18--18
+ \OT1/cmr/bx/n/24.88 cional 
+ []
+
+
+Overfull \hbox (28.32117pt too wide) in paragraph at lines 18--18
+ \OT1/cmr/bx/n/24.88 de 
+ []
+
+
+Overfull \hbox (104.34338pt too wide) in paragraph at lines 18--18
+ \OT1/cmr/bx/n/24.88 C^^Sordoba 
+ []
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <19> not available
+(Font)              size <17.28> substituted on input line 21.
+
+
+Overfull \hbox (60.01048pt too wide) in paragraph at lines 22--22
+ []\OT1/cmr/m/n/17.28 Facultad 
+ []
+
+
+Overfull \hbox (15.84985pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 de 
+ []
+
+
+Overfull \hbox (36.91629pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 Cien- 
+ []
+
+
+Overfull \hbox (25.47055pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 cias 
+ []
+
+
+Overfull \hbox (24.44838pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 Ex- 
+ []
+
+
+Overfull \hbox (20.16368pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 ac- 
+ []
+
+
+Overfull \hbox (24.56776pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 tas, 
+ []
+
+
+Overfull \hbox (46.3981pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 F^^S^^Psicas 
+ []
+
+
+Overfull \hbox (8.3763pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 y 
+ []
+
+
+Overfull \hbox (31.24136pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 Nat- 
+ []
+
+
+Overfull \hbox (14.04431pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 u- 
+ []
+
+
+Overfull \hbox (31.58992pt too wide) in paragraph at lines 22--22
+ \OT1/cmr/m/n/17.28 rales 
+ []
+
+
+Overfull \hbox (51.39249pt too wide) in paragraph at lines 26--26
+ []\OT1/cmr/m/n/17.28 S^^S^^Pntesis 
+ []
+
+
+Overfull \hbox (15.84985pt too wide) in paragraph at lines 26--26
+ \OT1/cmr/m/n/17.28 de 
+ []
+
+
+Overfull \hbox (23.997pt too wide) in paragraph at lines 26--26
+ \OT1/cmr/m/n/17.28 Re- 
+ []
+
+
+Overfull \hbox (22.05951pt too wide) in paragraph at lines 26--26
+ \OT1/cmr/m/n/17.28 des 
+ []
+
+
+Overfull \hbox (24.21924pt too wide) in paragraph at lines 26--26
+ \OT1/cmr/m/n/17.28 Ac- 
+ []
+
+
+Overfull \hbox (15.64981pt too wide) in paragraph at lines 26--26
+ \OT1/cmr/m/n/17.28 ti- 
+ []
+
+
+Overfull \hbox (21.6081pt too wide) in paragraph at lines 26--26
+ \OT1/cmr/m/n/17.28 vas 
+ []
+
+
+Overfull \hbox (79.55128pt too wide) in paragraph at lines 32--32
+ []\OT1/cmr/bx/n/20.74 Trabajo 
+ []
+
+
+Overfull \hbox (84.77234pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 Pr^^Sactico 
+ []
+
+
+Overfull \hbox (29.42969pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 In- 
+ []
+
+
+Overfull \hbox (27.4973pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 te- 
+ []
+
+
+Overfull \hbox (66.69685pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 grador 
+ []
+
+
+Overfull \hbox (23.60855pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 de 
+ []
+
+
+Overfull \hbox (46.10088pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 Lab- 
+ []
+
+
+Overfull \hbox (19.44374pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 o- 
+ []
+
+
+Overfull \hbox (28.64952pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 ra- 
+ []
+
+
+Overfull \hbox (28.51749pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 to- 
+ []
+
+
+Overfull \hbox (34.15858pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 rio: 
+ []
+
+
+Overfull \hbox (75.32416pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 Dise~no, 
+ []
+
+
+Overfull \hbox (42.90588pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 sim- 
+ []
+
+
+Overfull \hbox (20.73999pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 u- 
+ []
+
+
+Overfull \hbox (59.3034pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 laci^^Son 
+ []
+
+
+Overfull \hbox (10.64606pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 e 
+ []
+
+
+Overfull \hbox (33.70248pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 im- 
+ []
+
+
+Overfull \hbox (37.8673pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 ple- 
+ []
+
+
+Overfull \hbox (104.30006pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 mentaci^^Son 
+ []
+
+
+Overfull \hbox (23.60855pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 de 
+ []
+
+
+Overfull \hbox (27.22124pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 fil- 
+ []
+
+
+Overfull \hbox (39.47324pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 tros 
+ []
+
+
+Overfull \hbox (103.18147pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 anal^^Sogicos 
+ []
+
+
+Overfull \hbox (29.48967pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 ac- 
+ []
+
+
+Overfull \hbox (48.09088pt too wide) in paragraph at lines 32--32
+ \OT1/cmr/bx/n/20.74 tivos 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+
+
+! LaTeX Error: The font size command \normalsize is not defined:
+               there is probably something wrong with the class file.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.32 			}\\
+           [1cm]
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <15> not available
+(Font)              size <14.4> substituted on input line 36.
+
+LaTeX Font Info:    Calculating math sizes for size <15> on input line 37.
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <7.5> not available
+(Font)              size <7> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <15> not available
+(Font)              size <14.4> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OML/cmm/m/it' in size <7.5> not available
+(Font)              size <7> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <15> not available
+(Font)              size <14.4> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <10.49995> not available
+(Font)              size <10.95> substituted on input line 37.
+
+
+LaTeX Font Warning: Font shape `OMS/cmsy/m/n' in size <7.5> not available
+(Font)              size <7> substituted on input line 37.
+
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <15> on input line 37.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <10.49995> on input line 37.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7.5> on input line 37.
+
+LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <15> not available
+(Font)              size <14.4> substituted on input line 38.
+
+
+Overfull \hbox (348.76009pt too wide) in paragraph at lines 37--46
+ [][] 
+ []
+
+
+Overfull \hbox (165.45964pt too wide) in paragraph at lines 51--58
+ [][] 
+ []
+
+
+Overfull \hbox (56.39929pt too wide) in paragraph at lines 62--62
+ []\OT1/cmr/m/n/14.4 C^^Sordoba, 
+ []
+
+
+Overfull \hbox (61.29257pt too wide) in paragraph at lines 62--62
+ \OT1/cmr/m/n/14.4 Rep^^Sublica 
+ []
+
+
+Overfull \hbox (20.7531pt too wide) in paragraph at lines 62--62
+ \OT1/cmr/m/n/14.4 Ar- 
+ []
+
+
+Overfull \hbox (45.04109pt too wide) in paragraph at lines 62--62
+ \OT1/cmr/m/n/14.4 gentina 
+ []
+
+
+Overfull \hbox (28.19965pt too wide) in paragraph at lines 63--65
+ []\OT1/cmr/m/n/14.4 2026 
+ []
+
+
+! LaTeX Error: \begin{document} ended by \end{titlepage}.
+
+See the LaTeX manual or LaTeX Companion for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.67 \end{titlepage}
+                    
+Your command was ignored.
+Type  I <command> <return>  to replace it with another command,
+or  <return>  to continue without it.
+
+! Missing } inserted.
+<inserted text> 
+                }
+l.67 \end{titlepage}
+                    
+I've inserted something that you may have forgotten.
+(See the <inserted text> above.)
+With luck, this will get me unwedged. But if you
+really didn't forget anything, try typing `2' now; then
+my insertion and my current dilemma will both disappear.
+
+)
+! Emergency stop.
+<*> titulo.tex
+              
+*** (job aborted, no legal \end found)
+
+ 
+Here is how much of TeX's memory you used:
+ 71 strings out of 467533
+ 1268 string characters out of 5422137
+ 436756 words of memory out of 5000000
+ 29074 multiletter control sequences out of 15000+600000
+ 631368 words of font info for 52 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 25i,9n,24p,135b,295s stack positions out of 10000i,1000n,20000p,200000b,200000s
+!  ==> Fatal error occurred, no output PDF file produced!
