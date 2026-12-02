@@ -1,0 +1,1431 @@
+LTspice 26.0.1 for Windows
+Circuit: C:\Users\juani\OneDrive\Escritorio\TP_Filtros\ltspice\filtro_bessel.net
+Start Time: Sat Nov 28 18:15:16 2026
+
+.step run=1
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+Early termination of direct N-R iteration.
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=2
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=3
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=4
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=5
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=6
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=7
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=8
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=9
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=10
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=11
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=12
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=13
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=14
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=15
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=16
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=17
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=18
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=19
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=20
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=21
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=22
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=23
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=24
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=25
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=26
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=27
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=28
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=29
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=30
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=31
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=32
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=33
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=34
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=35
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=36
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=37
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=38
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=39
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=40
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=41
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=42
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=43
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=44
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=45
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=46
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=47
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=48
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=49
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=50
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=51
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=52
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=53
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=54
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=55
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=56
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=57
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step run=58
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=59
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=60
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=61
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=62
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=63
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=64
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=65
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=66
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=67
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=68
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=69
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=70
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=71
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=72
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=73
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=74
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=75
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=76
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=77
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=78
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=79
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=80
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=81
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=82
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=83
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=84
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=85
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=86
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=87
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=88
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=89
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=90
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=91
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=92
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=93
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=94
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=95
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=96
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=97
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=98
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=99
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step run=100
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+Total elapsed time: 8.452 seconds.
+
+Files loaded:
+C:\Users\juani\OneDrive\Escritorio\TP_Filtros\ltspice\filtro_bessel.net
+C:\Users\juani\OneDrive\Escritorio\TP_Filtros\ltspice\TL072.lib
+
+
+Measurement: f0
+  step	re(V(vo1))=0 
+     1	1474.90893516
+     2	1389.23935541
+     3	1507.66000298
+     4	1465.71403597
+     5	1467.61914739
+     6	1429.31544062
+     7	1457.36586172
+     8	1457.08563579
+     9	1451.06230622
+    10	1389.01258486
+    11	1442.35905139
+    12	1385.73408202
+    13	1397.08951357
+    14	1401.8054121
+    15	1451.33729283
+    16	1421.17030129
+    17	1421.03822618
+    18	1446.3335183
+    19	1400.83219758
+    20	1419.16206443
+    21	1409.56160408
+    22	1408.02791893
+    23	1448.29888419
+    24	1471.05053902
+    25	1455.52254851
+    26	1480.32773744
+    27	1434.58600016
+    28	1411.97883501
+    29	1483.39309892
+    30	1457.30835179
+    31	1431.35713904
+    32	1449.19869973
+    33	1470.89160943
+    34	1484.77908285
+    35	1424.89992438
+    36	1441.1957108
+    37	1481.17915286
+    38	1434.41982388
+    39	1462.8882212
+    40	1423.49461222
+    41	1473.37111789
+    42	1458.71354465
+    43	1485.10574119
+    44	1444.06242168
+    45	1429.16363518
+    46	1493.0105569
+    47	1443.10963193
+    48	1416.28510235
+    49	1451.740605
+    50	1431.3565826
+    51	1391.19240275
+    52	1478.1861307
+    53	1466.41810632
+    54	1454.53752608
+    55	1452.89186709
+    56	1476.52517442
+    57	1404.42830422
+    58	1426.73352027
+    59	1448.92196612
+    60	1400.934831
+    61	1491.85106301
+    62	1477.1780701
+    63	1439.72318861
+    64	1476.54695338
+    65	1426.69404329
+    66	1419.8750624
+    67	1448.71471278
+    68	1451.38575623
+    69	1409.60102406
+    70	1420.06885895
+    71	1467.62191733
+    72	1440.1443219
+    73	1474.80820713
+    74	1419.05682972
+    75	1448.99721013
+    76	1481.88867023
+    77	1426.1448221
+    78	1456.13458688
+    79	1446.35301948
+    80	1378.87912586
+    81	1469.67120886
+    82	1412.27801079
+    83	1484.54577711
+    84	1436.37834827
+    85	1384.53773126
+    86	1439.16608329
+    87	1419.12615752
+    88	1437.54603195
+    89	1415.04991071
+    90	1494.86136983
+    91	1420.19380781
+    92	1445.42445349
+    93	1425.69233038
+    94	1432.94590749
+    95	1412.11060588
+    96	1391.61678504
+    97	1426.12533045
+    98	1437.30740967
+    99	1451.22431917
+   100	1488.34325012
+
+Measurement: qsk
+  step	mag(V(vo1)) 	at
+     1	(-3.3459256855dB,0°)	1474.90893516
+     2	(-3.48749058718dB,0°)	1389.23935541
+     3	(-3.33598434655dB,0°)	1507.66000298
+     4	(-3.45217695223dB,0°)	1465.71403597
+     5	(-3.49574200282dB,0°)	1467.61914739
+     6	(-3.0218534006dB,0°)	1429.31544062
+     7	(-3.62191790401dB,0°)	1457.36586172
+     8	(-3.37288024352dB,0°)	1457.08563579
+     9	(-3.07292190134dB,0°)	1451.06230622
+    10	(-3.41452446654dB,0°)	1389.01258486
+    11	(-3.37970350059dB,0°)	1442.35905139
+    12	(-3.31060883025dB,0°)	1385.73408202
+    13	(-3.41089668247dB,0°)	1397.08951357
+    14	(-3.47072990889dB,0°)	1401.8054121
+    15	(-3.5401655324dB,0°)	1451.33729283
+    16	(-3.12543881369dB,0°)	1421.17030129
+    17	(-3.15515822132dB,0°)	1421.03822618
+    18	(-3.44141297701dB,0°)	1446.3335183
+    19	(-3.55917188694dB,0°)	1400.83219758
+    20	(-3.21116637854dB,0°)	1419.16206443
+    21	(-3.64665361194dB,0°)	1409.56160408
+    22	(-3.34672170521dB,0°)	1408.02791893
+    23	(-3.7011546202dB,0°)	1448.29888419
+    24	(-3.49117025962dB,0°)	1471.05053902
+    25	(-3.27500024562dB,0°)	1455.52254851
+    26	(-3.29363932185dB,0°)	1480.32773744
+    27	(-3.07626073775dB,0°)	1434.58600016
+    28	(-3.18629574998dB,0°)	1411.97883501
+    29	(-3.26371194153dB,0°)	1483.39309892
+    30	(-3.22495846184dB,0°)	1457.30835179
+    31	(-3.60158665283dB,0°)	1431.35713904
+    32	(-3.34991252993dB,0°)	1449.19869973
+    33	(-3.25820710392dB,0°)	1470.89160943
+    34	(-3.35802779971dB,0°)	1484.77908285
+    35	(-3.21783889522dB,0°)	1424.89992438
+    36	(-3.08556551173dB,0°)	1441.1957108
+    37	(-3.55397390132dB,0°)	1481.17915286
+    38	(-3.24463962174dB,0°)	1434.41982388
+    39	(-3.05533999152dB,0°)	1462.8882212
+    40	(-3.23048086116dB,0°)	1423.49461222
+    41	(-3.3947547584dB,0°)	1473.37111789
+    42	(-3.21410011001dB,0°)	1458.71354465
+    43	(-3.32730139223dB,0°)	1485.10574119
+    44	(-3.79342650361dB,0°)	1444.06242168
+    45	(-3.14683758594dB,0°)	1429.16363518
+    46	(-3.47002030887dB,0°)	1493.0105569
+    47	(-3.42330356082dB,0°)	1443.10963193
+    48	(-3.58107883301dB,0°)	1416.28510235
+    49	(-3.31084338459dB,0°)	1451.740605
+    50	(-3.56984668095dB,0°)	1431.3565826
+    51	(-3.49876073388dB,0°)	1391.19240275
+    52	(-3.28300335386dB,0°)	1478.1861307
+    53	(-3.47090455515dB,0°)	1466.41810632
+    54	(-3.57342621043dB,0°)	1454.53752608
+    55	(-3.57678733295dB,0°)	1452.89186709
+    56	(-3.4382063029dB,0°)	1476.52517442
+    57	(-3.27486172835dB,0°)	1404.42830422
+    58	(-3.37151184961dB,0°)	1426.73352027
+    59	(-3.11440278716dB,0°)	1448.92196612
+    60	(-3.4738230292dB,0°)	1400.934831
+    61	(-3.18577532764dB,0°)	1491.85106301
+    62	(-3.39237077568dB,0°)	1477.1780701
+    63	(-3.59067194331dB,0°)	1439.72318861
+    64	(-3.20892044167dB,0°)	1476.54695338
+    65	(-3.08241370699dB,0°)	1426.69404329
+    66	(-3.41649954806dB,0°)	1419.8750624
+    67	(-3.39939439873dB,0°)	1448.71471278
+    68	(-3.13758789999dB,0°)	1451.38575623
+    69	(-3.58700682642dB,0°)	1409.60102406
+    70	(-3.38608700302dB,0°)	1420.06885895
+    71	(-3.18284648973dB,0°)	1467.62191733
+    72	(-3.01754243852dB,0°)	1440.1443219
+    73	(-3.57100749683dB,0°)	1474.80820713
+    74	(-3.64915570362dB,0°)	1419.05682972
+    75	(-3.17480326491dB,0°)	1448.99721013
+    76	(-3.18606586932dB,0°)	1481.88867023
+    77	(-3.52298897685dB,0°)	1426.1448221
+    78	(-3.27222125804dB,0°)	1456.13458688
+    79	(-3.00380129897dB,0°)	1446.35301948
+    80	(-3.41801115977dB,0°)	1378.87912586
+    81	(-3.13701412331dB,0°)	1469.67120886
+    82	(-3.57026025816dB,0°)	1412.27801079
+    83	(-3.57339313584dB,0°)	1484.54577711
+    84	(-3.13183768058dB,0°)	1436.37834827
+    85	(-3.49095851962dB,0°)	1384.53773126
+    86	(-3.10947752018dB,0°)	1439.16608329
+    87	(-3.16752404245dB,0°)	1419.12615752
+    88	(-3.23475580422dB,0°)	1437.54603195
+    89	(-3.58522963792dB,0°)	1415.04991071
+    90	(-3.40545184557dB,0°)	1494.86136983
+    91	(-3.67982903736dB,0°)	1420.19380781
+    92	(-3.134401589dB,0°)	1445.42445349
+    93	(-3.03209497636dB,0°)	1425.69233038
+    94	(-3.52370350461dB,0°)	1432.94590749
+    95	(-3.43012876602dB,0°)	1412.11060588
+    96	(-3.27187833559dB,0°)	1391.61678504
+    97	(-3.34652007245dB,0°)	1426.12533045
+    98	(-3.47195275455dB,0°)	1437.30740967
+    99	(-3.62315370092dB,0°)	1451.22431917
+   100	(-3.3804410165dB,0°)	1488.34325012
+
+Measurement: fp1
+  step	mag(V(vout)/V(vo1))=0.7071 
+     1	1307.64388953
+     2	1252.85259522
+     3	1313.22104129
+     4	1294.83481151
+     5	1353.68016147
+     6	1275.26837857
+     7	1365.9915318
+     8	1290.68940503
+     9	1301.95193169
+    10	1391.32205643
+    11	1304.01289289
+    12	1356.1065423
+    13	1275.64188324
+    14	1307.28845832
+    15	1325.41261083
+    16	1371.07991473
+    17	1328.65180118
+    18	1332.34133808
+    19	1312.70823423
+    20	1311.25823312
+    21	1315.05881451
+    22	1389.35102002
+    23	1315.23424993
+    24	1375.05892793
+    25	1296.62952758
+    26	1325.60467906
+    27	1378.64676398
+    28	1313.59278154
+    29	1337.44527101
+    30	1349.06461436
+    31	1338.18680912
+    32	1348.2249771
+    33	1272.28035998
+    34	1268.05942412
+    35	1342.25136259
+    36	1323.43245559
+    37	1299.46461338
+    38	1293.38405055
+    39	1373.14895236
+    40	1375.26026137
+    41	1374.09772827
+    42	1350.83871357
+    43	1310.56939696
+    44	1305.23347094
+    45	1373.04576188
+    46	1354.85530797
+    47	1312.88232941
+    48	1317.88690633
+    49	1320.32754283
+    50	1357.99803459
+    51	1344.68409374
+    52	1265.56905988
+    53	1326.10924977
+    54	1334.24585772
+    55	1313.44888757
+    56	1318.84516621
+    57	1348.62265457
+    58	1364.06106789
+    59	1366.34057395
+    60	1300.03490439
+    61	1319.46411438
+    62	1375.50872192
+    63	1319.18730541
+    64	1259.59648077
+    65	1335.66139292
+    66	1393.63647176
+    67	1290.83440912
+    68	1318.85369752
+    69	1293.68410389
+    70	1377.66483755
+    71	1370.31653326
+    72	1303.56457613
+    73	1313.47703031
+    74	1277.64260549
+    75	1264.63721343
+    76	1267.2870159
+    77	1345.36902086
+    78	1287.38238346
+    79	1304.57915103
+    80	1258.73855298
+    81	1299.34877884
+    82	1314.89664003
+    83	1394.05280407
+    84	1332.43841739
+    85	1272.28617696
+    86	1272.45805098
+    87	1320.22102053
+    88	1345.66035333
+    89	1379.07273801
+    90	1301.57911232
+    91	1268.65648977
+    92	1308.9452777
+    93	1304.28490856
+    94	1277.35084776
+    95	1394.4338162
+    96	1368.00866841
+    97	1284.62829536
+    98	1378.19037814
+    99	1350.95551802
+   100	1377.17735602
+
+Measurement: f3db
+  step	mag(V(vout))=0.7071 
+     1	987.541571007
+     2	922.29014183
+     3	1001.97181581
+     4	967.430473349
+     5	983.887656329
+     6	998.057224809
+     7	969.465403838
+     8	972.20021828
+     9	1009.61974304
+    10	976.111594066
+    11	971.109764245
+    12	976.122970928
+    13	941.684794944
+    14	947.461742269
+    15	963.178118562
+    16	1017.01972687
+    17	998.928846552
+    18	975.360553285
+    19	938.886878395
+    20	985.194724634
+    21	932.952276316
+    22	990.896770076
+    23	940.226046512
+    24	992.84816438
+    25	985.246086263
+    26	1002.35044375
+    27	1030.84847245
+    28	986.177343615
+    29	1011.29149521
+    30	1010.92646426
+    31	953.555879384
+    32	992.582914337
+    33	983.054331691
+    34	974.356448326
+    35	997.602481488
+    36	1012.5492466
+    37	962.451255039
+    38	980.393916366
+    39	1042.53103416
+    40	1006.56039242
+    41	1004.98066095
+    42	1013.40623229
+    43	994.366124809
+    44	925.077969347
+    45	1018.26527273
+    46	996.36607762
+    47	969.413872247
+    48	943.492692452
+    49	988.31666026
+    50	963.504310684
+    51	952.634023281
+    52	979.827769274
+    53	977.014346492
+    54	963.518600382
+    55	955.581786067
+    56	981.413450002
+    57	985.009238033
+    58	987.141656277
+    59	1027.40281447
+    60	944.325900064
+    61	1017.00855091
+    62	1007.01057414
+    63	951.256569115
+    64	985.384371572
+    65	1012.11142385
+    66	988.545839457
+    67	966.162585477
+    68	1008.31393873
+    69	932.544903627
+    70	987.202675718
+    71	1027.51641247
+    72	1012.99229227
+    73	963.456495531
+    74	923.27462806
+    75	982.4191722
+    76	992.938904404
+    77	962.945440431
+    78	982.335999204
+    79	1017.21603326
+    80	928.387775906
+    81	1007.49976146
+    82	942.242287144
+    83	994.15158651
+    84	1008.58282063
+    85	927.024335815
+    86	989.78055952
+    87	993.54234547
+    88	1001.45373113
+    89	962.112436461
+    90	985.07786121
+    91	917.238145632
+    92	1002.91090124
+    93	1006.42842992
+    94	941.934649076
+    95	984.037961515
+    96	986.715338576
+    97	962.386224459
+    98	983.731119532
+    99	962.120727828
+   100	1013.15046802
+
+Measurement: a1k
+  step	mag(V(vout)) 	at
+     1	(-3.08990929388dB,0°)	1000
+     2	(-3.56708548218dB,0°)	1000
+     3	(-2.99740079427dB,0°)	1000
+     4	(-3.2251643956dB,0°)	1000
+     5	(-3.11462160972dB,0°)	1000
+     6	(-3.02276517138dB,0°)	1000
+     7	(-3.212020313dB,0°)	1000
+     8	(-3.19425858263dB,0°)	1000
+     9	(-2.94594749506dB,0°)	1000
+    10	(-3.1750892132dB,0°)	1000
+    11	(-3.20314348412dB,0°)	1000
+    12	(-3.17577711659dB,0°)	1000
+    13	(-3.42016589321dB,0°)	1000
+    14	(-3.37649368768dB,0°)	1000
+    15	(-3.25607478042dB,0°)	1000
+    16	(-2.89635306811dB,0°)	1000
+    17	(-3.01723132697dB,0°)	1000
+    18	(-3.17440932862dB,0°)	1000
+    19	(-3.43917523052dB,0°)	1000
+    20	(-3.10886218602dB,0°)	1000
+    21	(-3.48125005997dB,0°)	1000
+    22	(-3.07028615802dB,0°)	1000
+    23	(-3.41750173883dB,0°)	1000
+    24	(-3.05543906747dB,0°)	1000
+    25	(-3.10626343691dB,0°)	1000
+    26	(-2.99467005758dB,0°)	1000
+    27	(-2.80822788289dB,0°)	1000
+    28	(-3.10251660674dB,0°)	1000
+    29	(-2.93669612961dB,0°)	1000
+    30	(-2.93782986088dB,0°)	1000
+    31	(-3.32734886601dB,0°)	1000
+    32	(-3.05777314243dB,0°)	1000
+    33	(-3.12013501684dB,0°)	1000
+    34	(-3.17734890172dB,0°)	1000
+    35	(-3.02572658673dB,0°)	1000
+    36	(-2.9264124388dB,0°)	1000
+    37	(-3.25712995001dB,0°)	1000
+    38	(-3.14121145315dB,0°)	1000
+    39	(-2.73982138089dB,0°)	1000
+    40	(-2.96538285104dB,0°)	1000
+    41	(-2.97721185708dB,0°)	1000
+    42	(-2.92199688132dB,0°)	1000
+    43	(-3.0454665161dB,0°)	1000
+    44	(-3.52783873221dB,0°)	1000
+    45	(-2.88909286457dB,0°)	1000
+    46	(-3.03279232333dB,0°)	1000
+    47	(-3.21443565057dB,0°)	1000
+    48	(-3.40129241546dB,0°)	1000
+    49	(-3.08583058701dB,0°)	1000
+    50	(-3.2563824126dB,0°)	1000
+    51	(-3.34177210995dB,0°)	1000
+    52	(-3.14159813689dB,0°)	1000
+    53	(-3.16187805913dB,0°)	1000
+    54	(-3.2531918806dB,0°)	1000
+    55	(-3.30984081992dB,0°)	1000
+    56	(-3.13088353811dB,0°)	1000
+    57	(-3.11102437846dB,0°)	1000
+    58	(-3.09490348226dB,0°)	1000
+    59	(-2.83256592719dB,0°)	1000
+    60	(-3.39939552512dB,0°)	1000
+    61	(-2.90152325342dB,0°)	1000
+    62	(-2.96403408408dB,0°)	1000
+    63	(-3.34165716256dB,0°)	1000
+    64	(-3.10409091424dB,0°)	1000
+    65	(-2.92843662379dB,0°)	1000
+    66	(-3.085622365dB,0°)	1000
+    67	(-3.23599282159dB,0°)	1000
+    68	(-2.9545472639dB,0°)	1000
+    69	(-3.48463843546dB,0°)	1000
+    70	(-3.09479845036dB,0°)	1000
+    71	(-2.83404591901dB,0°)	1000
+    72	(-2.92343694429dB,0°)	1000
+    73	(-3.25100807664dB,0°)	1000
+    74	(-3.54911829146dB,0°)	1000
+    75	(-3.12597561551dB,0°)	1000
+    76	(-3.054568803dB,0°)	1000
+    77	(-3.26126281384dB,0°)	1000
+    78	(-3.12604816762dB,0°)	1000
+    79	(-2.89692326953dB,0°)	1000
+    80	(-3.5251059328dB,0°)	1000
+    81	(-2.96050317482dB,0°)	1000
+    82	(-3.41136619924dB,0°)	1000
+    83	(-3.04680650289dB,0°)	1000
+    84	(-2.95220270745dB,0°)	1000
+    85	(-3.53287953345dB,0°)	1000
+    86	(-3.07663904617dB,0°)	1000
+    87	(-3.0523579625dB,0°)	1000
+    88	(-3.00037316712dB,0°)	1000
+    89	(-3.26840889852dB,0°)	1000
+    90	(-3.10522024544dB,0°)	1000
+    91	(-3.59435182227dB,0°)	1000
+    92	(-2.99048867964dB,0°)	1000
+    93	(-2.96619011734dB,0°)	1000
+    94	(-3.40925995596dB,0°)	1000
+    95	(-3.11699383934dB,0°)	1000
+    96	(-3.09988933111dB,0°)	1000
+    97	(-3.26579381693dB,0°)	1000
+    98	(-3.11749524836dB,0°)	1000
+    99	(-3.26321658366dB,0°)	1000
+   100	(-2.92530973904dB,0°)	1000
+
+Measurement: a4k
+  step	mag(V(vout)) 	at
+     1	(-27.6488322696dB,0°)	4000
+     2	(-29.0362728265dB,0°)	4000
+     3	(-27.2426048113dB,0°)	4000
+     4	(-27.8632220718dB,0°)	4000
+     5	(-27.5058893609dB,0°)	4000
+     6	(-28.2945452738dB,0°)	4000
+     7	(-27.5892227274dB,0°)	4000
+     8	(-27.9658781331dB,0°)	4000
+     9	(-27.8858080486dB,0°)	4000
+    10	(-28.1994915971dB,0°)	4000
+    11	(-28.0567417792dB,0°)	4000
+    12	(-28.4119822923dB,0°)	4000
+    13	(-28.7792542982dB,0°)	4000
+    14	(-28.5447875986dB,0°)	4000
+    15	(-27.869971959dB,0°)	4000
+    16	(-27.8507353257dB,0°)	4000
+    17	(-28.1049252985dB,0°)	4000
+    18	(-27.8583029584dB,0°)	4000
+    19	(-28.5476192811dB,0°)	4000
+    20	(-28.2446174989dB,0°)	4000
+    21	(-28.4511379956dB,0°)	4000
+    22	(-27.961850073dB,0°)	4000
+    23	(-28.0109355999dB,0°)	4000
+    24	(-27.3428774831dB,0°)	4000
+    25	(-27.9206052076dB,0°)	4000
+    26	(-27.464656816dB,0°)	4000
+    27	(-27.6357840101dB,0°)	4000
+    28	(-28.3092247661dB,0°)	4000
+    29	(-27.3523361dB,0°)	4000
+    30	(-27.5765059085dB,0°)	4000
+    31	(-28.0460281887dB,0°)	4000
+    32	(-27.7084277713dB,0°)	4000
+    33	(-27.8868371917dB,0°)	4000
+    34	(-27.7819994337dB,0°)	4000
+    35	(-27.9957567746dB,0°)	4000
+    36	(-27.8770995334dB,0°)	4000
+    37	(-27.6862462549dB,0°)	4000
+    38	(-28.1801136518dB,0°)	4000
+    39	(-27.3282122977dB,0°)	4000
+    40	(-27.8265953902dB,0°)	4000
+    41	(-27.2937491108dB,0°)	4000
+    42	(-27.5469882805dB,0°)	4000
+    43	(-27.5101755413dB,0°)	4000
+    44	(-28.1458598381dB,0°)	4000
+    45	(-27.750110565dB,0°)	4000
+    46	(-27.2035241619dB,0°)	4000
+    47	(-28.0066927262dB,0°)	4000
+    48	(-28.3368510624dB,0°)	4000
+    49	(-27.8320413131dB,0°)	4000
+    50	(-27.9227232199dB,0°)	4000
+    51	(-28.4600681873dB,0°)	4000
+    52	(-27.8503429928dB,0°)	4000
+    53	(-27.6732117198dB,0°)	4000
+    54	(-27.7908588923dB,0°)	4000
+    55	(-27.9337124526dB,0°)	4000
+    56	(-27.5898938146dB,0°)	4000
+    57	(-28.2191765178dB,0°)	4000
+    58	(-27.8886897018dB,0°)	4000
+    59	(-27.5441241548dB,0°)	4000
+    60	(-28.5998966506dB,0°)	4000
+    61	(-27.34177252dB,0°)	4000
+    62	(-27.240762338dB,0°)	4000
+    63	(-28.056256876dB,0°)	4000
+    64	(-27.8866685095dB,0°)	4000
+    65	(-27.9780503845dB,0°)	4000
+    66	(-27.8149727924dB,0°)	4000
+    67	(-28.0681494671dB,0°)	4000
+    68	(-27.7984716057dB,0°)	4000
+    69	(-28.5630847903dB,0°)	4000
+    70	(-27.8942298149dB,0°)	4000
+    71	(-27.3231476363dB,0°)	4000
+    72	(-27.9905831557dB,0°)	4000
+    73	(-27.6800385351dB,0°)	4000
+    74	(-28.5664970567dB,0°)	4000
+    75	(-28.1656224313dB,0°)	4000
+    76	(-27.7706518967dB,0°)	4000
+    77	(-28.0441736127dB,0°)	4000
+    78	(-27.9694494783dB,0°)	4000
+    79	(-27.9063277599dB,0°)	4000
+    80	(-29.1068707273dB,0°)	4000
+    81	(-27.7022827392dB,0°)	4000
+    82	(-28.398213723dB,0°)	4000
+    83	(-27.1066730591dB,0°)	4000
+    84	(-27.8937395368dB,0°)	4000
+    85	(-28.971854304dB,0°)	4000
+    86	(-28.2160496021dB,0°)	4000
+    87	(-28.180825034dB,0°)	4000
+    88	(-27.8298223555dB,0°)	4000
+    89	(-27.9983520558dB,0°)	4000
+    90	(-27.4773338652dB,0°)	4000
+    91	(-28.6174854555dB,0°)	4000
+    92	(-27.9247431152dB,0°)	4000
+    93	(-28.1634491148dB,0°)	4000
+    94	(-28.3707077566dB,0°)	4000
+    95	(-27.9051137176dB,0°)	4000
+    96	(-28.2631086327dB,0°)	4000
+    97	(-28.3590348185dB,0°)	4000
+    98	(-27.7106831498dB,0°)	4000
+    99	(-27.7460136417dB,0°)	4000
+   100	(-27.1025983126dB,0°)	4000
